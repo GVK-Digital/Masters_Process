@@ -16,6 +16,16 @@ interface AdminStatCardProps {
   };
 }
 
+function resolveStatAccentBorder(iconColor: string): string {
+  if (iconColor.includes("emerald") || iconColor.includes("green")) return "border-l-emerald-600";
+  if (iconColor.includes("amber") || iconColor.includes("yellow") || iconColor.includes("orange")) return "border-l-amber-500";
+  if (iconColor.includes("red") || iconColor.includes("rose")) return "border-l-rose-600";
+  if (iconColor.includes("purple") || iconColor.includes("violet") || iconColor.includes("indigo")) return "border-l-indigo-600";
+  if (iconColor.includes("teal") || iconColor.includes("cyan")) return "border-l-teal-600";
+  if (iconColor.includes("blue")) return "border-l-blue-600";
+  return "border-l-[#253775]";
+}
+
 export function AdminStatCard({
   title,
   value,
@@ -26,8 +36,9 @@ export function AdminStatCard({
   href,
   delta,
 }: AdminStatCardProps) {
+  const leftAccent = resolveStatAccentBorder(iconColor);
   const content = (
-    <div className="bg-white rounded-2xl border border-gvk-border p-3.5 sm:p-5 shadow-card hover:shadow-elevated transition-all flex flex-col justify-between group h-full">
+    <div className={`bg-white rounded-2xl border border-gvk-border border-l-4 ${leftAccent} p-3.5 sm:p-5 shadow-card hover:shadow-elevated transition-all flex flex-col justify-between group h-full`}>
       <div className="flex items-start justify-between gap-2 sm:gap-3">
         <div className="space-y-1 min-w-0">
           <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-gvk-text-secondary block leading-tight">

@@ -553,7 +553,7 @@ export default function StudentJourneyPage() {
       )}
 
       {/* Header Banner */}
-      <div className="bg-white rounded-2xl border border-gvk-border p-6 shadow-card">
+      <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] p-4 sm:p-6 shadow-card">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
@@ -767,7 +767,15 @@ export default function StudentJourneyPage() {
       {/* SELECTED STAGE DETAILS & ACTIONABLE WORKSPACE */}
       <div ref={stageDetailsRef} className="space-y-6">
         {/* Stage Overview Banner */}
-        <div className="bg-white rounded-2xl border border-gvk-border p-6 shadow-card space-y-4">
+        <div
+          className={`bg-white rounded-2xl border border-gvk-border border-l-4 ${
+            selectedStage.status === "completed"
+              ? "border-l-emerald-600"
+              : selectedStage.status === "in_progress"
+              ? "border-l-indigo-600"
+              : "border-l-slate-400"
+          } p-4 sm:p-6 shadow-card space-y-4`}
+        >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gvk-border">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">

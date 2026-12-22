@@ -8,6 +8,7 @@ interface AdminCardProps {
   children: React.ReactNode;
   className?: string;
   bodyClassName?: string;
+  accentClass?: string;
 }
 
 export function AdminCard({
@@ -18,11 +19,12 @@ export function AdminCard({
   children,
   className = "",
   bodyClassName = "",
+  accentClass = "border-l-[#253775]",
 }: AdminCardProps) {
   return (
-    <div className={`bg-white rounded-2xl border border-gvk-border shadow-card overflow-hidden ${className}`}>
+    <div className={`bg-white rounded-2xl border border-gvk-border border-l-4 ${accentClass} shadow-card overflow-hidden ${className}`}>
       {(title || subtitle || headerAction || badge) && (
-        <div className="p-4 sm:p-5 border-b border-gvk-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
+        <div className="p-4 sm:p-5 border-b border-gvk-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70">
           <div className="space-y-0.5 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               {title && (

@@ -203,7 +203,7 @@ export default function StudentCounselorPage() {
         /* Multi-Counselor 2-Column Hub */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
           {/* LEFT COLUMN: COUNSELOR ROSTER & THREADS (4 COLS) */}
-          <div className="lg:col-span-4 bg-white rounded-2xl border border-gvk-border shadow-card overflow-hidden flex flex-col max-h-[280px] lg:max-h-none lg:h-[680px]">
+          <div className="lg:col-span-4 bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] shadow-card overflow-hidden flex flex-col max-h-[280px] lg:max-h-none lg:h-[680px]">
             {/* Roster Header & Search */}
             <div className="p-4 border-b border-gvk-border bg-slate-50/70 space-y-3">
               <div className="flex items-center justify-between">
@@ -315,7 +315,7 @@ export default function StudentCounselorPage() {
           </div>
 
           {/* RIGHT COLUMN: ACTIVE CHAT & SPECIALIST DESK (8 COLS) */}
-          <div className="lg:col-span-8 bg-white rounded-2xl border border-gvk-border shadow-card overflow-hidden flex flex-col h-[500px] lg:h-[680px]">
+          <div className="lg:col-span-8 bg-white rounded-2xl border border-gvk-border border-l-4 border-l-emerald-600 shadow-card overflow-hidden flex flex-col h-[500px] lg:h-[680px]">
             {activeCounselor ? (
               <>
                 {/* Advisor Profile & Chat Header */}

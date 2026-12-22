@@ -268,7 +268,7 @@ export default function AdminStudentsPage() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Top Banner & Control Bar */}
-      <div className="bg-white rounded-2xl border border-gvk-border p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] p-4 sm:p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="p-2 rounded-xl bg-blue-50 text-[#253775]">
@@ -309,7 +309,7 @@ export default function AdminStudentsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl border border-gvk-border p-4 shadow-card flex flex-col lg:flex-row items-center gap-3">
+      <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] p-3.5 sm:p-4 shadow-card flex flex-col lg:flex-row items-center gap-3">
         <div className="w-full lg:w-96 relative">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -409,7 +409,7 @@ export default function AdminStudentsPage() {
             const apps = dataStore.getStudentApplications(stu.id);
 
             return (
-              <div key={stu.id} className="bg-white rounded-2xl border border-gvk-border p-4 shadow-card space-y-3 text-xs">
+              <div key={stu.id} className={`bg-white rounded-2xl border border-gvk-border border-l-4 ${userStatus === "active" ? "border-l-emerald-600" : userStatus === "pending_activation" ? "border-l-amber-500" : "border-l-rose-600"} p-4 shadow-sm space-y-3 text-xs`}>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-9 h-9 rounded-full bg-[#253775] text-white flex items-center justify-center font-bold text-xs shrink-0">

@@ -19,7 +19,7 @@ export default function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-gvk-bg flex overflow-x-hidden">
+    <div className="min-h-screen bg-gvk-bg flex overflow-x-clip">
       {/* Admin Sidebar */}
       <AdminSidebar
         isMobileOpen={mobileMenuOpen}

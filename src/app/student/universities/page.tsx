@@ -446,12 +446,12 @@ export default function StudentUniversitiesPage() {
                 return (
                   <div
                     key={app.id}
-                    className={`rounded-2xl border bg-white p-4 sm:p-5 shadow-card transition-all ${
+                    className={`rounded-2xl border border-l-4 bg-white p-4 sm:p-5 shadow-card transition-all ${
                       isAcceptedFinal
-                        ? "border-emerald-500 ring-2 ring-emerald-500/20 bg-emerald-50/10"
+                        ? "border-emerald-500 border-l-emerald-600 ring-2 ring-emerald-500/20 bg-emerald-50/10"
                         : hasOffer
-                        ? "border-amber-300 ring-1 ring-amber-300/30"
-                        : "border-gvk-border hover:shadow-elevated"
+                        ? "border-amber-300 border-l-amber-500 ring-1 ring-amber-300/30"
+                        : "border-gvk-border border-l-[#253775] hover:shadow-elevated"
                     }`}
                   >
                     <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
@@ -612,7 +612,7 @@ export default function StudentUniversitiesPage() {
           <div className="space-y-6 animate-fade-in">
 
           {/* DESTINATION COUNTRY SELECTOR PILLS */}
-          <div className="bg-white rounded-2xl border border-gvk-border p-4 shadow-card space-y-3">
+          <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] p-4 shadow-card space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Globe2 className="w-4 h-4 text-gvk-navy" />
@@ -714,7 +714,7 @@ export default function StudentUniversitiesPage() {
           ) : null}
 
           {/* Controls: Search, Tier Filter, Prestige Toggle */}
-          <div className="bg-white rounded-2xl border border-gvk-border p-5 shadow-card space-y-4">
+          <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] p-4 sm:p-5 shadow-card space-y-4">
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
               {/* Search Bar */}
               <div className="relative flex-1">
@@ -817,12 +817,12 @@ export default function StudentUniversitiesPage() {
               return (
                 <div
                   key={uni.id}
-                  className={`rounded-2xl border bg-white p-5 flex flex-col justify-between transition-all ${
+                  className={`rounded-2xl border border-l-4 bg-white p-5 flex flex-col justify-between transition-all ${
                     isFinal
-                      ? "border-emerald-500 shadow-md ring-2 ring-emerald-500/20 bg-emerald-50/15"
+                      ? "border-emerald-500 border-l-emerald-600 shadow-md ring-2 ring-emerald-500/20 bg-emerald-50/15"
                       : isShortlisted
-                      ? "border-indigo-300 bg-indigo-50/15 shadow-card"
-                      : "border-gvk-border shadow-card hover:shadow-elevated"
+                      ? "border-indigo-300 border-l-indigo-600 bg-indigo-50/15 shadow-card"
+                      : "border-gvk-border border-l-[#253775] shadow-card hover:shadow-elevated"
                   }`}
                 >
                   <div className="space-y-3.5">

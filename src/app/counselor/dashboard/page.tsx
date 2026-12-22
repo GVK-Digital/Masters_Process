@@ -99,7 +99,7 @@ export default function CounselorDashboardPage() {
   return (
     <div className="space-y-6 sm:space-y-8 animate-fade-in">
       {/* 1. Header Ribbon */}
-      <div className="bg-white rounded-2xl border border-gvk-border p-6 sm:p-7 shadow-card">
+      <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-emerald-600 p-5 sm:p-7 shadow-card">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-black text-xl shrink-0 shadow-md">
@@ -132,10 +132,10 @@ export default function CounselorDashboardPage() {
       </div>
 
       {/* 2. Real Database-Driven Metrics Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
         <Link
           href="/counselor/students"
-          className="p-5 rounded-2xl bg-white border border-gvk-border shadow-card hover:shadow-md transition-all group"
+          className="p-4 sm:p-5 rounded-2xl bg-white border border-gvk-border border-l-4 border-l-[#253775] shadow-card hover:shadow-md transition-all group"
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold text-gvk-text-secondary group-hover:text-gvk-navy transition-colors">
@@ -155,7 +155,7 @@ export default function CounselorDashboardPage() {
 
         <Link
           href="/counselor/applications"
-          className="p-5 rounded-2xl bg-white border border-gvk-border shadow-card hover:shadow-md transition-all group"
+          className="p-4 sm:p-5 rounded-2xl bg-white border border-gvk-border border-l-4 border-l-emerald-600 shadow-card hover:shadow-md transition-all group"
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold text-gvk-text-secondary group-hover:text-gvk-navy transition-colors">
@@ -175,7 +175,7 @@ export default function CounselorDashboardPage() {
 
         <Link
           href="/counselor/documents"
-          className="p-5 rounded-2xl bg-white border border-gvk-border shadow-card hover:shadow-md transition-all group"
+          className="p-4 sm:p-5 rounded-2xl bg-white border border-gvk-border border-l-4 border-l-amber-500 shadow-card hover:shadow-md transition-all group"
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold text-gvk-text-secondary group-hover:text-amber-600 transition-colors">
@@ -195,7 +195,7 @@ export default function CounselorDashboardPage() {
 
         <Link
           href="/counselor/mock-interviews"
-          className="p-5 rounded-2xl bg-white border border-gvk-border shadow-card hover:shadow-md transition-all group"
+          className="p-4 sm:p-5 rounded-2xl bg-white border border-gvk-border border-l-4 border-l-indigo-600 shadow-card hover:shadow-md transition-all group"
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold text-gvk-text-secondary group-hover:text-gvk-navy transition-colors">
@@ -249,7 +249,7 @@ export default function CounselorDashboardPage() {
       })()}
 
       {/* 3. Follow-up Workbench Banner & Priority Queue */}
-      <div className="rounded-2xl border border-gvk-border bg-white p-6 shadow-card">
+      <div className="rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] bg-white p-4 sm:p-6 shadow-card">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gvk-navy text-white flex items-center justify-center shadow-sm">
@@ -286,7 +286,7 @@ export default function CounselorDashboardPage() {
               return (
                 <div
                   key={stu.id}
-                  className="p-3.5 rounded-xl bg-white border border-gvk-border flex items-center justify-between text-xs"
+                  className="p-3.5 rounded-xl bg-white border border-gvk-border border-l-4 border-l-emerald-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs shadow-2xs"
                 >
                   <div className="flex items-center gap-3">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -316,7 +316,7 @@ export default function CounselorDashboardPage() {
       {/* 4. Split Workbench: Assigned Students & Application Status Matrix */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left: Assigned Student Roster Quick View */}
-        <div className="bg-white rounded-2xl border border-gvk-border p-6 shadow-card space-y-4">
+        <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] p-4 sm:p-6 shadow-card space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-gvk-navy flex items-center gap-2">
               <Users className="w-4 h-4 text-gvk-navy" />
@@ -340,7 +340,7 @@ export default function CounselorDashboardPage() {
               assignedStudents.map((stu) => (
                 <div
                   key={stu.id}
-                  className="p-4 rounded-xl border border-gvk-border bg-slate-50/50 hover:bg-slate-50 transition-colors flex items-center justify-between gap-3"
+                  className="p-4 rounded-xl border border-gvk-border border-l-4 border-l-blue-600 bg-slate-50/50 hover:bg-slate-50 transition-colors flex items-center justify-between gap-3 shadow-2xs"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -368,7 +368,7 @@ export default function CounselorDashboardPage() {
         </div>
 
         {/* Right: Applications Pipeline Matrix */}
-        <div className="bg-white rounded-2xl border border-gvk-border p-6 shadow-card space-y-4">
+        <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-indigo-600 p-4 sm:p-6 shadow-card space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-gvk-navy flex items-center gap-2">
               <GraduationCap className="w-4 h-4 text-gvk-navy" />
@@ -392,7 +392,7 @@ export default function CounselorDashboardPage() {
               allApps.slice(0, 4).map((app) => (
                 <div
                   key={app.id}
-                  className="p-3.5 rounded-xl border border-gvk-border bg-white flex items-center justify-between gap-3 text-xs"
+                  className="p-3.5 rounded-xl border border-gvk-border border-l-4 border-l-indigo-500 bg-white flex items-center justify-between gap-3 text-xs shadow-2xs"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -417,7 +417,7 @@ export default function CounselorDashboardPage() {
       </div>
 
       {/* 4. Live User Activity Stream Across All Users (Student, Counselor, Admin) */}
-      <div className="bg-white rounded-2xl border border-gvk-border p-6 shadow-card space-y-4">
+      <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] p-4 sm:p-6 shadow-card space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gvk-border">
           <div>
             <div className="flex items-center gap-2">
@@ -448,12 +448,12 @@ export default function CounselorDashboardPage() {
             return (
               <div
                 key={log.id}
-                className={`p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs ${
+                className={`p-3.5 rounded-xl border border-l-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs ${
                   isStudent
-                    ? "bg-blue-50/20 border-blue-200"
+                    ? "bg-blue-50/20 border-blue-200 border-l-blue-600"
                     : isCounselor
-                    ? "bg-emerald-50/20 border-emerald-200"
-                    : "bg-purple-50/20 border-purple-200"
+                    ? "bg-emerald-50/20 border-emerald-200 border-l-emerald-600"
+                    : "bg-purple-50/20 border-purple-200 border-l-purple-600"
                 }`}
               >
                 <div className="space-y-1 min-w-0 flex-1">

@@ -68,7 +68,8 @@ export function StudentNavbar({
   }, [studentId]);
 
   return (
-    <header className="bg-white border-b border-gvk-border sticky top-0 z-40 px-3 sm:px-6 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 shadow-sm">
+    <>
+      <header className="bg-white border-b border-gvk-border fixed top-0 left-0 right-0 lg:sticky lg:top-0 lg:left-auto lg:right-auto z-40 px-3 sm:px-6 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 shadow-sm">
       {/* Mobile brand & hamburger */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
         <button
@@ -158,6 +159,8 @@ export function StudentNavbar({
           <span className="hidden sm:inline">Sign Out</span>
         </a>
       </div>
+      </header>
+      <div className="h-[63px] lg:hidden shrink-0" aria-hidden="true" />
 
       {/* Mobile Slide-in Drawer */}
       {isOpen && (
@@ -241,6 +244,6 @@ export function StudentNavbar({
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

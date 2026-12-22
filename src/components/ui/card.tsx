@@ -19,7 +19,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-lg bg-white text-gvk-text-primary transition-all duration-standard",
+          "rounded-lg bg-white text-gvk-text-primary border-l-4 border-l-[#253775] transition-all duration-standard",
           elevationClasses[elevation],
           isInteractive && "hover:shadow-level-2 hover:border-slate-300 cursor-pointer",
           className

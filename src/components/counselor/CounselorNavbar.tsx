@@ -102,7 +102,8 @@ export function CounselorNavbar({
   }, [counselorId]);
 
   return (
-    <header className="bg-white border-b border-gvk-border sticky top-0 z-40 px-2.5 sm:px-6 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-1.5 shadow-sm">
+    <>
+      <header className="bg-white border-b border-gvk-border fixed top-0 left-0 right-0 lg:sticky lg:top-0 lg:left-auto lg:right-auto z-40 px-2.5 sm:px-6 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-1.5 shadow-sm">
       {/* Mobile brand & hamburger */}
       <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink-0">
         <button
@@ -265,6 +266,8 @@ export function CounselorNavbar({
           <span className="hidden sm:inline">Sign Out</span>
         </a>
       </div>
+      </header>
+      <div className="h-[63px] lg:hidden shrink-0" aria-hidden="true" />
 
       {/* Mobile Slide-in Drawer */}
       {isOpen && (
@@ -334,6 +337,6 @@ export function CounselorNavbar({
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

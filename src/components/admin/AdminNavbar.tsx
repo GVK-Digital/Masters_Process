@@ -210,7 +210,8 @@ export function AdminNavbar({
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-white border-b border-gvk-border shadow-xs">
+    <>
+      <header className="fixed top-0 left-0 right-0 lg:sticky lg:top-0 lg:left-auto lg:right-auto z-40 bg-white border-b border-gvk-border shadow-sm">
       <div className="flex items-center justify-between px-3 sm:px-6 py-2.5 sm:py-3 gap-2 sm:gap-3">
         {/* Left: Mobile hamburger & Breadcrumb title */}
         <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
@@ -604,6 +605,8 @@ export function AdminNavbar({
           </div>
         </div>
       </div>
-    </header>
+      </header>
+      <div className="h-[65px] lg:hidden shrink-0" aria-hidden="true" />
+    </>
   );
 }

@@ -8,7 +8,7 @@ export default function CounselorLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-gvk-bg flex overflow-x-hidden">
+    <div className="min-h-screen bg-gvk-bg flex overflow-x-clip">
       {/* Persistent Desktop Sidebar */}
       <CounselorSidebar className="hidden lg:flex" />
 

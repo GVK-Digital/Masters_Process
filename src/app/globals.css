@@ -85,7 +85,7 @@
     @apply bg-gvk-bg text-gvk-text-primary antialiased;
     font-family: var(--font-inter), Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Accessible Focus Indicator */
