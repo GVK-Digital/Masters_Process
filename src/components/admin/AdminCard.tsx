@@ -24,9 +24,9 @@ export function AdminCard({
       {(title || subtitle || headerAction || badge) && (
         <div className="p-4 sm:p-5 border-b border-gvk-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
           <div className="space-y-0.5 min-w-0">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               {title && (
-                <h2 className="text-sm sm:text-base font-bold text-gvk-navy tracking-tight truncate">
+                <h2 className="text-sm sm:text-base font-bold text-gvk-navy tracking-tight leading-snug">
                   {title}
                 </h2>
               )}

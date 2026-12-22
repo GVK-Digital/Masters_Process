@@ -516,19 +516,19 @@ export default function AdminStudentWorkspacePage() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Candidate Top Profile Header Banner */}
-      <div className="bg-white rounded-2xl border border-gvk-border p-6 shadow-card">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-[#253775] text-white flex items-center justify-center font-black text-xl shadow-md shrink-0">
+      <div className="bg-white rounded-2xl border border-gvk-border p-4 sm:p-6 shadow-card">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
+          <div className="flex items-start gap-3 sm:gap-4 min-w-0">
+            <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[#253775] text-white flex items-center justify-center font-black text-lg sm:text-xl shadow-md shrink-0">
               {student.firstName.charAt(0)}
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1 min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-black text-gvk-navy tracking-tight">
+                <h1 className="text-lg sm:text-2xl font-black text-gvk-navy tracking-tight">
                   {student.firstName} {student.lastName}
                 </h1>
-                <span className="font-mono text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">
+                <span className="font-mono text-[11px] sm:text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">
                   {student.studentIdCode}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold uppercase">
@@ -540,16 +540,16 @@ export default function AdminStudentWorkspacePage() {
                 Targeting <strong className="text-gvk-navy">{student.targetDegree}</strong> • {student.preferredCountry} ({student.targetIntake})
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-1.5">
-                <span>UG: <strong className="text-gvk-navy">{student.ugCollege}</strong> (CGPA: {student.ugCgpa})</span>
-                <span>•</span>
-                <div className="inline-flex items-center gap-1">
-                  <Mail className="w-3.5 h-3.5 text-slate-400" />
-                  <strong className="text-gvk-navy">{editPersonalForm.email}</strong>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-500 pt-1.5">
+                <span className="min-w-0">UG: <strong className="text-gvk-navy">{student.ugCollege}</strong> (CGPA: {student.ugCgpa})</span>
+                <span className="hidden sm:inline">•</span>
+                <div className="inline-flex items-center gap-1 min-w-0 max-w-full">
+                  <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <strong className="text-gvk-navy truncate">{editPersonalForm.email}</strong>
                   <button
                     type="button"
                     onClick={() => handleCopyText(editPersonalForm.email, "email")}
-                    className="p-1 rounded text-slate-400 hover:text-[#253775] hover:bg-slate-100 transition-colors"
+                    className="p-1 rounded text-slate-400 hover:text-[#253775] hover:bg-slate-100 transition-colors shrink-0"
                     title="Copy Email"
                   >
                     {copiedField === "email" ? (
@@ -559,9 +559,9 @@ export default function AdminStudentWorkspacePage() {
                     )}
                   </button>
                 </div>
-                <span>•</span>
+                <span className="hidden sm:inline">•</span>
                 <div className="inline-flex items-center gap-1.5">
-                  <Key className="w-3.5 h-3.5 text-amber-500" />
+                  <Key className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                   <span className="text-slate-500 font-medium">Password:</span>
                   <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200">
                     <span className="font-mono text-xs text-gvk-navy font-bold select-all">
@@ -589,7 +589,7 @@ export default function AdminStudentWorkspacePage() {
                     </button>
                   </div>
                 </div>
-                <span>•</span>
+                <span className="hidden sm:inline">•</span>
                 <span>Phone: <strong className="text-gvk-navy">{student.phone}</strong></span>
               </div>
             </div>
@@ -631,8 +631,26 @@ export default function AdminStudentWorkspacePage() {
           </div>
         </div>
 
-        {/* 11 Horizontal Navigation Tabs */}
-        <div className="mt-6 pt-4 border-t border-gvk-border flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin">
+        {/* Mobile Dropdown Tab Selector (< 640px) */}
+        <div className="mt-5 pt-4 border-t border-gvk-border sm:hidden">
+          <label className="block text-xs font-bold text-gvk-navy mb-1.5">
+            Active Workspace Section:
+          </label>
+          <select
+            value={activeTab}
+            onChange={(e) => setActiveTab(e.target.value)}
+            className="w-full h-11 px-3.5 rounded-xl border border-gvk-border bg-white text-xs font-bold text-gvk-navy shadow-xs focus:ring-2 focus:ring-[#253775]"
+          >
+            {tabList.map((tab) => (
+              <option key={tab.id} value={tab.id}>
+                {tab.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* 11 Horizontal Navigation Tabs (>= 640px) */}
+        <div className="hidden sm:flex mt-6 pt-4 border-t border-gvk-border items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin">
           {tabList.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;

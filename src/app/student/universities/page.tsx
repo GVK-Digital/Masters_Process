@@ -282,12 +282,12 @@ export default function StudentUniversitiesPage() {
       )}
 
       {/* View Switcher Tabs */}
-      <div className="flex items-center justify-between border-b border-gvk-border pb-3">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gvk-border pb-3">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setActiveTab("applications")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+            className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
               activeTab === "applications"
                 ? "bg-gvk-navy text-white shadow-xs"
                 : "bg-slate-100 hover:bg-slate-200 text-slate-700"
@@ -306,7 +306,7 @@ export default function StudentUniversitiesPage() {
           <button
             type="button"
             onClick={() => setActiveTab("shortlist_global")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+            className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 sm:gap-2 ${
               activeTab === "shortlist_global"
                 ? "bg-gvk-navy text-white shadow-xs"
                 : "bg-slate-100 hover:bg-slate-200 text-slate-700"
@@ -625,7 +625,7 @@ export default function StudentUniversitiesPage() {
               </span>
             </div>
 
-            <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 scrollbar-none">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               {countryTabs.map((tab) => {
                 const isActive = selectedCountry === tab.id;
                 return (
@@ -633,7 +633,7 @@ export default function StudentUniversitiesPage() {
                     key={tab.id}
                     type="button"
                     onClick={() => setSelectedCountry(tab.id)}
-                    className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                    className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all ${
                       isActive
                         ? "bg-gvk-navy text-white shadow-xs ring-2 ring-gvk-navy/20"
                         : "bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200"

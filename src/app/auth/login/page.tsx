@@ -273,10 +273,10 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-gvk-bg flex flex-col justify-between">
       {/* Header */}
-      <header className="p-6 md:px-12 flex items-center justify-between border-b border-gvk-border bg-white shadow-2xs">
-        <GvkLogo />
-        <div className="flex items-center gap-2 text-xs font-semibold text-gvk-text-secondary">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      <header className="px-4 py-3.5 sm:p-6 md:px-12 flex items-center justify-between gap-3 border-b border-gvk-border bg-white shadow-2xs">
+        <GvkLogo compactMobile />
+        <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold text-gvk-text-secondary shrink-0">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
           <span>Unified Enterprise Gateway</span>
         </div>
       </header>

@@ -102,17 +102,17 @@ export function CounselorNavbar({
   }, [counselorId]);
 
   return (
-    <header className="bg-white border-b border-gvk-border sticky top-0 z-40 px-4 py-3 md:px-8 flex items-center justify-between shadow-sm">
+    <header className="bg-white border-b border-gvk-border sticky top-0 z-40 px-2.5 sm:px-6 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-1.5 shadow-sm">
       {/* Mobile brand & hamburger */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink-0">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden p-2 rounded-lg text-gvk-text-primary hover:bg-slate-100 min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none"
+          className="lg:hidden p-1.5 sm:p-2 rounded-lg text-gvk-text-primary hover:bg-slate-100 min-h-[38px] min-w-[38px] sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center focus:outline-none shrink-0"
           aria-label="Toggle counselor navigation menu"
         >
-          {isOpen ? <X className="w-6 h-6 text-gvk-navy" /> : <Menu className="w-6 h-6 text-gvk-navy" />}
+          {isOpen ? <X className="w-5 h-5 text-gvk-navy" /> : <Menu className="w-5 h-5 text-gvk-navy" />}
         </button>
-        <GvkLogo href="/counselor/dashboard" className="lg:hidden" />
+        <GvkLogo href="/counselor/dashboard" compactMobile className="lg:hidden shrink-0" />
       </div>
 
       {/* Title / Badge (desktop) */}
@@ -127,17 +127,18 @@ export function CounselorNavbar({
       </div>
 
       {/* Right vitals */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
 
         {/* Communications Live Notification Badge */}
         {mounted && messageCount > 0 ? (
           <Link
             href="/counselor/communication"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold min-h-[40px] transition-colors border bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100 animate-fade-in"
+            className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold min-h-[36px] sm:min-h-[40px] transition-colors border bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100 animate-fade-in"
             title="Candidate Communications Inbox"
           >
-            <MessageSquare className="w-4 h-4 text-emerald-600" />
-            <span>{messageCount} Message{messageCount > 1 ? "s" : ""}</span>
+            <MessageSquare className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span className="sm:hidden font-bold">{messageCount}</span>
+            <span className="hidden sm:inline">{messageCount} Message{messageCount > 1 ? "s" : ""}</span>
           </Link>
         ) : (
           <Link
@@ -150,21 +151,21 @@ export function CounselorNavbar({
           </Link>
         )}
 
-        {/* Verification Queue Alert */}
+        {/* Verification Queue Alert (hidden on extra-small mobile to prevent header clipping; accessible in drawer) */}
         <Link
           href="/counselor/documents"
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gvk-warning-light text-gvk-warning border border-gvk-warning-border hover:bg-amber-100 min-h-[40px] transition-colors"
+          className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gvk-warning-light text-gvk-warning border border-gvk-warning-border hover:bg-amber-100 min-h-[40px] transition-colors"
           title="Documents awaiting your review"
         >
-          <ShieldCheck className="w-4 h-4 text-gvk-warning" />
-          <span>{pendingReviewsCount} Reviews</span>
+          <ShieldCheck className="w-4 h-4 text-gvk-warning shrink-0" />
+          <span className="font-semibold">{pendingReviewsCount} Reviews</span>
         </Link>
 
         {/* Notification Bell Dropdown */}
         <div ref={notificationsRef} className="relative">
           <button
             onClick={() => setNotificationsOpen(!notificationsOpen)}
-            className="relative p-2 rounded-lg text-gvk-text-secondary hover:text-gvk-navy hover:bg-slate-100 min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors"
+            className="relative p-1.5 sm:p-2 rounded-lg text-gvk-text-secondary hover:text-gvk-navy hover:bg-slate-100 min-h-[38px] min-w-[38px] sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center transition-colors"
             title="Counselor Notifications"
             aria-label="View notifications"
           >
@@ -177,7 +178,7 @@ export function CounselorNavbar({
           </button>
 
           {notificationsOpen && (
-            <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl border border-gvk-border shadow-2xl p-4 z-50 text-xs space-y-3 animate-fade-in">
+            <div className="fixed sm:absolute left-4 right-4 sm:left-auto sm:right-0 top-16 sm:top-auto sm:mt-2 sm:w-80 bg-white rounded-2xl border border-gvk-border shadow-2xl p-4 z-50 text-xs space-y-3 animate-fade-in">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                 <span className="font-bold text-gvk-navy text-sm">
                   Notifications {mounted && notifCount > 0 ? `(${notifCount} unread)` : ""}
@@ -240,7 +241,7 @@ export function CounselorNavbar({
         </div>
 
         {/* Counselor Badge */}
-        <div className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-lg bg-slate-50 border border-gvk-border">
+        <div className="flex items-center gap-2 p-1 sm:pl-2 sm:pr-3 sm:py-1.5 rounded-lg bg-slate-50 border border-gvk-border">
           <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">
             {mounted ? counselorName.charAt(0) : "C"}
           </div>
@@ -254,11 +255,11 @@ export function CounselorNavbar({
           </div>
         </div>
 
-        {/* Desktop Quick Sign Out Button */}
+        {/* Desktop Quick Sign Out Button (Mobile uses Drawer Sign Out) */}
         <a
           href="/api/auth/logout"
           title="Sign Out of Counselor Portal"
-          className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-gvk-text-secondary hover:text-gvk-red hover:bg-red-50 border border-gvk-border hover:border-red-200 transition-colors"
+          className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-gvk-text-secondary hover:text-gvk-red hover:bg-red-50 border border-gvk-border hover:border-red-200 transition-colors"
         >
           <LogOut className="w-3.5 h-3.5 text-gvk-red" />
           <span className="hidden sm:inline">Sign Out</span>

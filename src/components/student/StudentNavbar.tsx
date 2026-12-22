@@ -68,17 +68,17 @@ export function StudentNavbar({
   }, [studentId]);
 
   return (
-    <header className="bg-white border-b border-gvk-border sticky top-0 z-40 px-4 py-3 md:px-8 flex items-center justify-between shadow-sm">
+    <header className="bg-white border-b border-gvk-border sticky top-0 z-40 px-3 sm:px-6 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 shadow-sm">
       {/* Mobile brand & hamburger */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden p-2 rounded-lg text-gvk-text-primary hover:bg-slate-100 min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none"
+          className="lg:hidden p-2 rounded-lg text-gvk-text-primary hover:bg-slate-100 min-h-[40px] min-w-[40px] flex items-center justify-center focus:outline-none shrink-0"
           aria-label="Toggle navigation menu"
         >
-          {isOpen ? <X className="w-6 h-6 text-gvk-navy" /> : <Menu className="w-6 h-6 text-gvk-navy" />}
+          {isOpen ? <X className="w-5 h-5 text-gvk-navy" /> : <Menu className="w-5 h-5 text-gvk-navy" />}
         </button>
-        <GvkLogo href="/student/dashboard" className="lg:hidden" />
+        <GvkLogo href="/student/dashboard" compactMobile className="lg:hidden shrink-0" />
       </div>
 
       {/* Title / Breadcrumb (desktop) */}
@@ -92,17 +92,18 @@ export function StudentNavbar({
       </div>
 
       {/* Right vitals */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
 
         {/* Counselor Support / Chat Live Message Badge */}
         {mounted && messageCount > 0 ? (
           <Link
             href="/student/counselor"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold min-h-[40px] transition-colors border bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100 animate-fade-in"
+            className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold min-h-[36px] sm:min-h-[40px] transition-colors border bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100 animate-fade-in"
             title="Counselor Support Messages"
           >
-            <MessageSquare className="w-4 h-4 text-emerald-600" />
-            <span>{messageCount} Message{messageCount > 1 ? "s" : ""}</span>
+            <MessageSquare className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span className="sm:hidden font-bold">{messageCount}</span>
+            <span className="hidden sm:inline">{messageCount} Message{messageCount > 1 ? "s" : ""}</span>
           </Link>
         ) : (
           <Link
@@ -118,7 +119,7 @@ export function StudentNavbar({
         {/* Notification Bell */}
         <Link
           href="/student/notifications"
-          className="relative p-2 rounded-lg text-gvk-text-secondary hover:text-gvk-navy hover:bg-slate-100 min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors"
+          className="relative p-2 rounded-lg text-gvk-text-secondary hover:text-gvk-navy hover:bg-slate-100 min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors"
           aria-label="View notifications"
         >
           <Bell className="w-5 h-5" />
@@ -132,9 +133,9 @@ export function StudentNavbar({
         {/* User Badge */}
         <Link
           href="/student/profile"
-          className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors border border-transparent hover:border-gvk-border"
+          className="flex items-center gap-2 p-1 sm:pl-2 sm:pr-3 sm:py-1.5 rounded-lg hover:bg-slate-50 transition-colors border border-transparent hover:border-gvk-border"
         >
-          <div className="w-8 h-8 rounded-full bg-gvk-navy text-white flex items-center justify-center text-xs font-bold">
+          <div className="w-8 h-8 rounded-full bg-gvk-navy text-white flex items-center justify-center text-xs font-bold shrink-0">
             {mounted ? studentName.charAt(0) : "S"}
           </div>
           <div className="hidden sm:flex flex-col text-left">
@@ -147,13 +148,13 @@ export function StudentNavbar({
           </div>
         </Link>
 
-        {/* Desktop Quick Sign Out Button */}
+        {/* Desktop Quick Sign Out Button (Mobile uses Drawer Sign Out) */}
         <a
           href="/api/auth/logout"
           title="Sign Out of Student Portal"
-          className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-gvk-text-secondary hover:text-gvk-red hover:bg-red-50 border border-gvk-border hover:border-red-200 transition-colors"
+          className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-gvk-text-secondary hover:text-gvk-red hover:bg-red-50 border border-gvk-border hover:border-red-200 transition-colors"
         >
-          <LogOut className="w-3.5 h-3.5 text-gvk-red" />
+          <LogOut className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-gvk-red" />
           <span className="hidden sm:inline">Sign Out</span>
         </a>
       </div>

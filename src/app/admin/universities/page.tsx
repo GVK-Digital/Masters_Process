@@ -417,9 +417,9 @@ export default function UniversityManagementPage() {
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-snug">
             Institutional University Management
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -428,18 +428,18 @@ export default function UniversityManagementPage() {
         </div>
         <button
           onClick={handleOpenAdd}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#253775] text-white rounded-lg text-xs font-semibold hover:bg-[#1c2a5e] shadow-sm transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 bg-[#253775] text-white rounded-xl sm:rounded-lg text-xs font-semibold hover:bg-[#1c2a5e] shadow-sm transition-colors w-full sm:w-auto shrink-0"
         >
           <Plus className="w-4 h-4" /> Add University
         </button>
       </div>
 
       {/* PROMINENT COUNTRY SELECTOR TAB BAR */}
-      <div className="bg-white p-2 sm:p-2.5 rounded-2xl border border-slate-200 shadow-sm">
-        <div className="flex items-center justify-between mb-2 px-2 pt-1">
+      <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between gap-1 mb-2.5 px-1">
           <div className="flex items-center gap-2">
-            <Globe2 className="w-4 h-4 text-[#253775]" />
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+            <Globe2 className="w-4 h-4 text-[#253775] shrink-0" />
+            <span className="text-[11px] sm:text-xs font-bold text-slate-700 uppercase tracking-wider">
               Select Study Destination
             </span>
           </div>
@@ -448,7 +448,7 @@ export default function UniversityManagementPage() {
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 scrollbar-none">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {countryTabs.map((tab) => {
             const isActive = countryFilter === tab.id;
             return (
@@ -456,7 +456,7 @@ export default function UniversityManagementPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setCountryFilter(tab.id)}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all ${
                   isActive
                     ? "bg-[#253775] text-white shadow-sm ring-2 ring-[#253775]/20"
                     : "bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200"
@@ -478,56 +478,56 @@ export default function UniversityManagementPage() {
       </div>
 
       {/* DYNAMIC KPI RIBBON */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div className="flex items-start justify-between gap-2">
+            <span className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider leading-tight">
               {countryFilter === "all" ? "TOTAL INSTITUTIONS" : `${countryFilter.toUpperCase()} UNIVERSITIES`}
             </span>
-            <Building2 className="w-4 h-4 text-[#253775]" />
+            <Building2 className="w-4 h-4 text-[#253775] shrink-0" />
           </div>
-          <div className="text-2xl font-bold text-slate-900 mt-2">{kpiData.totalCount}</div>
-          <p className="text-[11px] text-slate-400 mt-1">
+          <div className="text-xl sm:text-2xl font-bold text-slate-900 mt-2">{kpiData.totalCount}</div>
+          <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1">
             {countryFilter === "all" ? "Accredited global institutions" : `Campuses in ${countryFilter}`}
           </p>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-amber-800 uppercase tracking-wider">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div className="flex items-start justify-between gap-2">
+            <span className="text-[10px] sm:text-xs font-semibold text-amber-800 uppercase tracking-wider leading-tight">
               {kpiData.prestigeTitle}
             </span>
-            <Award className="w-4 h-4 text-amber-600" />
+            <Award className="w-4 h-4 text-amber-600 shrink-0" />
           </div>
-          <div className="text-2xl font-bold text-amber-700 mt-2">{kpiData.prestigeCount}</div>
-          <p className="text-[11px] text-amber-700 mt-1">{kpiData.prestigeDesc}</p>
+          <div className="text-xl sm:text-2xl font-bold text-amber-700 mt-2">{kpiData.prestigeCount}</div>
+          <p className="text-[10px] sm:text-[11px] text-amber-700 mt-1">{kpiData.prestigeDesc}</p>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div className="flex items-start justify-between gap-2">
+            <span className="text-[10px] sm:text-xs font-semibold text-blue-700 uppercase tracking-wider leading-tight">
               Multi-Intake Campuses
             </span>
-            <Calendar className="w-4 h-4 text-blue-600" />
+            <Calendar className="w-4 h-4 text-blue-600 shrink-0" />
           </div>
-          <div className="text-2xl font-bold text-blue-700 mt-2">{kpiData.multiIntakeCount}</div>
-          <p className="text-[11px] text-blue-600 mt-1">Rolling & secondary intakes</p>
+          <div className="text-xl sm:text-2xl font-bold text-blue-700 mt-2">{kpiData.multiIntakeCount}</div>
+          <p className="text-[10px] sm:text-[11px] text-blue-600 mt-1">Rolling & secondary intakes</p>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-emerald-800 uppercase tracking-wider">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div className="flex items-start justify-between gap-2">
+            <span className="text-[10px] sm:text-xs font-semibold text-emerald-800 uppercase tracking-wider leading-tight">
               Curated Courses
             </span>
-            <GraduationCap className="w-4 h-4 text-emerald-700" />
+            <GraduationCap className="w-4 h-4 text-emerald-700 shrink-0" />
           </div>
-          <div className="text-2xl font-bold text-emerald-700 mt-2">{kpiData.coursesCount}</div>
-          <p className="text-[11px] text-emerald-700 mt-1">Postgraduate Master&apos;s programs</p>
+          <div className="text-xl sm:text-2xl font-bold text-emerald-700 mt-2">{kpiData.coursesCount}</div>
+          <p className="text-[10px] sm:text-[11px] text-emerald-700 mt-1">Postgraduate Master&apos;s programs</p>
         </div>
       </div>
 
       {/* Filter / Search Bar */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-white p-3.5 rounded-xl border border-slate-200">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 sm:gap-3 bg-white p-3 sm:p-3.5 rounded-xl border border-slate-200">
         <div className="relative flex-1">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -539,12 +539,12 @@ export default function UniversityManagementPage() {
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:flex items-center gap-2 w-full lg:w-auto">
           {/* Country Quick Select (in sync with tabs) */}
           <select
             value={countryFilter}
             onChange={(e) => setCountryFilter(e.target.value)}
-            className="border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700 font-bold"
+            className="w-full lg:w-auto border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700 font-bold"
           >
             {countryTabs.map((tab) => (
               <option key={tab.id} value={tab.id}>
@@ -557,7 +557,7 @@ export default function UniversityManagementPage() {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700 font-medium"
+            className="w-full lg:w-auto border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700 font-medium"
           >
             <option value="all">All Institutional Types</option>
             <option value="prestige">🏛️ Prestige Networks (Russell / Ivy / Go8 / U15 / TU9)</option>
@@ -569,7 +569,7 @@ export default function UniversityManagementPage() {
           <select
             value={intakeFilter}
             onChange={(e) => setIntakeFilter(e.target.value)}
-            className="border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700 font-medium"
+            className="w-full lg:w-auto border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700 font-medium"
           >
             <option value="all">All Intakes</option>
             <option value="sep">Fall / September Intake</option>
@@ -579,7 +579,7 @@ export default function UniversityManagementPage() {
         </div>
       </div>
 
-      {/* Main Table */}
+      {/* Main Directory: Mobile Card View + Desktop Table */}
       <AdminCard
         title={
           countryFilter === "all"
@@ -588,8 +588,97 @@ export default function UniversityManagementPage() {
         }
         subtitle={`Displaying ${filteredUniversities.length} of ${countryFilteredList.length} accredited institutions with rankings, tuition & intakes`}
       >
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs table-fixed">
+        {/* Mobile Cards (<= 767px) */}
+        <div className="md:hidden space-y-3">
+          {filteredUniversities.length === 0 ? (
+            <div className="py-10 text-center text-slate-400">
+              <Building2 className="w-8 h-8 mx-auto text-slate-300 mb-2" />
+              <p className="font-semibold text-slate-600 text-xs">No universities match your search criteria.</p>
+              <p className="text-[11px] text-slate-400 mt-1">Try clearing filters or switching destinations.</p>
+            </div>
+          ) : (
+            filteredUniversities.map((uni: any) => (
+              <div key={uni.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+                <div className="flex items-start justify-between gap-2.5">
+                  <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                    <UniversityBadge name={uni.name} country={uni.country} size="sm" showCountryFlag />
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-xs font-bold text-slate-900 leading-snug">{uni.name}</h3>
+                      <p className="text-[11px] text-slate-500 mt-0.5">
+                        {uni.city}, {uni.country === "United Kingdom" ? "UK" : uni.country}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                        {uni.russellGroup ? (
+                          <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold border border-amber-300 text-[10px]">
+                            🏛️ Russell Group
+                          </span>
+                        ) : uni.typeGroup ? (
+                          <span className="px-1.5 py-0.5 rounded bg-white text-slate-600 font-medium border border-slate-200 text-[10px]">
+                            {uni.typeGroup}
+                          </span>
+                        ) : null}
+                        {uni.websiteUrl && (
+                          <a
+                            href={uni.websiteUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-blue-600 hover:underline"
+                          >
+                            <span>Website</span>
+                            <ExternalLink className="w-2.5 h-2.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => handleOpenEdit(uni)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white border border-slate-200 hover:bg-[#253775] hover:text-white text-slate-700 rounded-lg text-[11px] font-bold shrink-0 shadow-2xs transition-colors"
+                  >
+                    <Edit className="w-3 h-3" />
+                    <span>Edit</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/80 text-[11px]">
+                  <div className="bg-white p-2 rounded-lg border border-slate-200/70">
+                    <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Rankings</span>
+                    <span className="font-mono font-bold text-slate-800 block mt-0.5">
+                      QS {uni.qsRankDisplay || `#${uni.ranking}`}
+                    </span>
+                    <span className="font-mono text-[10px] text-slate-500 block">
+                      THE {uni.theRankDisplay || "Top Global"}
+                    </span>
+                  </div>
+                  <div className="bg-white p-2 rounded-lg border border-slate-200/70">
+                    <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Tuition / Yr</span>
+                    <span className="font-bold text-slate-900 block mt-0.5 leading-tight">
+                      {uni.estimatedTuition || "Standard"}
+                    </span>
+                  </div>
+                  <div className="bg-white p-2 rounded-lg border border-slate-200/70">
+                    <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Entry</span>
+                    <span className="font-bold text-slate-800 block mt-0.5">
+                      IELTS {uni.typicalIelts || uni.minIelts || "6.5"}
+                    </span>
+                    <span className="text-[10px] text-slate-500 block truncate">
+                      CGPA {uni.minCgpa ? uni.minCgpa.split("(")[0].trim() : "60%"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="text-[11px] text-slate-600 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+                  <span className="font-bold text-slate-500">Key Strengths:</span>{" "}
+                  {uni.keyStrengths || uni.course || "Computer Science, Engineering"}
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table (>= 768px) */}
+        <div className="hidden md:block overflow-x-auto">
+          <table className="w-full min-w-[920px] text-left text-xs table-fixed">
             <colgroup>
               <col className="w-[28%]" />
               <col className="w-[13%]" />

@@ -656,7 +656,7 @@ export default function StudentJourneyPage() {
               <select
                 value={selectedStageNumber}
                 onChange={(e) => handleSelectStage(Number(e.target.value))}
-                className="w-full h-11 px-3.5 pr-8 rounded-xl border border-gvk-border bg-white text-xs font-bold text-gvk-navy shadow-xs focus:ring-2 focus:ring-gvk-navy appearance-none"
+                className="w-full h-11 px-3.5 rounded-xl border border-gvk-border bg-white text-xs font-bold text-gvk-navy shadow-xs focus:ring-2 focus:ring-gvk-navy"
               >
                 {journey.map((stg) => {
                   const isDone =
@@ -670,9 +670,6 @@ export default function StudentJourneyPage() {
                   );
                 })}
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 font-bold text-xs">
-                ▼
-              </div>
             </div>
           </div>
 

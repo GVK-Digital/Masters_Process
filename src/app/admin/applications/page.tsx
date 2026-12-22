@@ -451,11 +451,11 @@ export default function ApplicationManagementPage() {
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:flex items-center gap-2 w-full lg:w-auto">
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700"
+            className="w-full lg:w-auto border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700"
           >
             <option value="all">All Application Statuses</option>
             <option value="shortlisted">Shortlisted</option>
@@ -469,7 +469,7 @@ export default function ApplicationManagementPage() {
           <select
             value={countryFilter}
             onChange={(e) => setCountryFilter(e.target.value)}
-            className="border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700"
+            className="w-full lg:w-auto border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700"
           >
             <option value="all">All Countries</option>
             {countries.map((c) => (
@@ -482,7 +482,7 @@ export default function ApplicationManagementPage() {
           <select
             value={counselorFilter}
             onChange={(e) => setCounselorFilter(e.target.value)}
-            className="border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700"
+            className="w-full lg:w-auto border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700"
           >
             <option value="all">All Counselors</option>
             {counselors.map((c) => (

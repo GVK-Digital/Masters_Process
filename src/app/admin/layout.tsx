@@ -19,7 +19,7 @@ export default function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-gvk-bg flex">
+    <div className="min-h-screen bg-gvk-bg flex overflow-x-hidden">
       {/* Admin Sidebar */}
       <AdminSidebar
         isMobileOpen={mobileMenuOpen}
@@ -27,11 +27,11 @@ export default function AdminLayout({
       />
 
       {/* Main Admin Workspace */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 w-full">
         <AdminNavbar
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
-        <main className="flex-1 p-4 md:p-6 lg:p-8 max-w-[1700px] w-full mx-auto space-y-6">
+        <main className="flex-1 p-3 sm:p-4 md:p-6 lg:p-8 max-w-[1700px] w-full mx-auto space-y-5 sm:space-y-6 min-w-0">
           {children}
         </main>
       </div>

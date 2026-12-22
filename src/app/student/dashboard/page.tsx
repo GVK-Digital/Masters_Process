@@ -144,7 +144,7 @@ export default function StudentDashboardPage() {
           </div>
 
           {/* Assigned Counselor pill & Quick Message */}
-          <div className="flex items-center gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
             {counselor ? (
               <div className="p-2 px-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2.5">
                 <div className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shrink-0">

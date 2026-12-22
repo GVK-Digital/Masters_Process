@@ -106,10 +106,90 @@ export default function CounselorStudentsPage() {
         </div>
       </div>
 
-      {/* Roster Table / Card View (Responsive) */}
-      <div className="bg-white rounded-2xl border border-gvk-border shadow-card overflow-hidden">
+      {/* Mobile Card View (<= 767px) */}
+      <div className="md:hidden space-y-3">
+        {filteredStudents.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-gvk-border p-10 text-center text-gvk-text-muted">
+            <Users className="w-10 h-10 opacity-40 mx-auto mb-3 text-gvk-navy" />
+            <p className="font-bold text-gvk-navy text-sm">
+              {assignedStudents.length === 0 ? "No Candidates Assigned Yet" : "No Matching Candidates Found"}
+            </p>
+          </div>
+        ) : (
+          filteredStudents.map((stu) => {
+            const apps = dataStore.getStudentApplications(stu.id);
+            const nextAct = dataStore.calculateNextAction(stu.id);
+            const primaryCounselor = dataStore.getAssignedCounselor(stu.id);
+            const studentEmail = dataStore.getUserEmail(stu.id) || `${stu.firstName.toLowerCase()}@example.com`;
+
+            return (
+              <div key={stu.id} className="bg-white rounded-2xl border border-gvk-border p-4 shadow-card space-y-3 text-xs">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-9 h-9 rounded-full bg-gvk-navy text-white flex items-center justify-center font-bold text-xs shrink-0">
+                      {stu.firstName.charAt(0)}
+                    </div>
+                    <div className="min-w-0">
+                      <strong className="text-sm font-bold text-gvk-navy block truncate">
+                        {stu.firstName} {stu.lastName}
+                      </strong>
+                      <span className="font-mono text-[11px] text-gvk-text-muted">{stu.studentIdCode}</span>
+                    </div>
+                  </div>
+                  {primaryCounselor && (
+                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                      {primaryCounselor.name}
+                    </span>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-[11px]">
+                  <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/70">
+                    <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Target Program</span>
+                    <strong className="text-gvk-navy block truncate">{stu.targetDegree}</strong>
+                    <span className="text-slate-500">{stu.preferredCountry}</span>
+                  </div>
+                  <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/70">
+                    <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Applications</span>
+                    <strong className="text-gvk-navy block">{apps.length} Applications</strong>
+                    <span className="text-emerald-700 font-semibold">
+                      {apps.filter((a) => a.currentStatus.includes("offer")).length} Offers
+                    </span>
+                  </div>
+                </div>
+
+                <div className="text-[11px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/70 truncate">
+                  {studentEmail} • {stu.phone}
+                </div>
+
+                <div className="p-2 rounded-lg bg-amber-50/70 border border-amber-200/80 text-[11px] text-amber-900 truncate">
+                  <strong>Action:</strong> {nextAct.title}
+                </div>
+
+                <div className="flex items-center justify-end gap-2 pt-1 border-t border-slate-100">
+                  <Link href={`/counselor/students/${stu.id}?tab=communication`}>
+                    <Button variant="outline" size="sm" className="font-bold text-xs flex items-center gap-1.5">
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      <span>Chat</span>
+                    </Button>
+                  </Link>
+                  <Link href={`/counselor/students/${stu.id}`}>
+                    <Button variant="default" size="sm" className="font-bold text-xs">
+                      <span>Open Profile</span>
+                      <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Roster Table (Desktop >= 768px) */}
+      <div className="hidden md:block bg-white rounded-2xl border border-gvk-border shadow-card overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full min-w-[880px] text-left border-collapse text-xs">
             <thead>
               <tr className="bg-slate-50 border-b border-gvk-border text-gvk-text-secondary font-bold uppercase tracking-wider text-[10px]">
                 <th className="py-3.5 px-4 sm:px-6">Student ID & Name</th>

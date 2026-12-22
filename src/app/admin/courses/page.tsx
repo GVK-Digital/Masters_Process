@@ -195,9 +195,9 @@ export default function CourseManagementPage() {
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
             Academic Course Catalog
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -206,67 +206,67 @@ export default function CourseManagementPage() {
         </div>
         <button
           onClick={handleOpenAdd}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#253775] text-white rounded-lg text-xs font-semibold hover:bg-[#1c2a5e] shadow-sm transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 bg-[#253775] text-white rounded-xl sm:rounded-lg text-xs font-semibold hover:bg-[#1c2a5e] shadow-sm transition-colors w-full sm:w-auto shrink-0"
         >
           <Plus className="w-4 h-4" /> Add Course Program
         </button>
       </div>
 
       {/* KPI Ribbon */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="flex items-start justify-between gap-2">
+            <span className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider leading-tight">
               Total Courses
             </span>
-            <BookOpen className="w-4 h-4 text-[#253775]" />
+            <BookOpen className="w-4 h-4 text-[#253775] shrink-0" />
           </div>
-          <div className="text-2xl font-bold text-slate-900 mt-2">{courses.length}</div>
-          <p className="text-[11px] text-slate-400 mt-1">Active Master's programs</p>
+          <div className="text-xl sm:text-2xl font-bold text-slate-900 mt-2">{courses.length}</div>
+          <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1">Active Master's programs</p>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="flex items-start justify-between gap-2">
+            <span className="text-[10px] sm:text-xs font-semibold text-blue-700 uppercase tracking-wider leading-tight">
               Industry Placement
             </span>
-            <Briefcase className="w-4 h-4 text-blue-600" />
+            <Briefcase className="w-4 h-4 text-blue-600 shrink-0" />
           </div>
-          <div className="text-2xl font-bold text-blue-700 mt-2">
+          <div className="text-xl sm:text-2xl font-bold text-blue-700 mt-2">
             {courses.filter((c) => c.placementAvailable).length}
           </div>
-          <p className="text-[11px] text-blue-600 mt-1">Programs with 1-yr work placement</p>
+          <p className="text-[10px] sm:text-[11px] text-blue-600 mt-1">Programs with 1-yr work placement</p>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-amber-700 uppercase tracking-wider">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="flex items-start justify-between gap-2">
+            <span className="text-[10px] sm:text-xs font-semibold text-amber-700 uppercase tracking-wider leading-tight">
               Scholarships
             </span>
-            <Award className="w-4 h-4 text-amber-600" />
+            <Award className="w-4 h-4 text-amber-600 shrink-0" />
           </div>
-          <div className="text-2xl font-bold text-amber-700 mt-2">
+          <div className="text-xl sm:text-2xl font-bold text-amber-700 mt-2">
             {courses.filter((c) => c.scholarshipAvailable).length}
           </div>
-          <p className="text-[11px] text-amber-600 mt-1">Eligible for GVK / university grants</p>
+          <p className="text-[10px] sm:text-[11px] text-amber-600 mt-1">Eligible for GVK / university grants</p>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div className="flex items-start justify-between gap-2">
+            <span className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider leading-tight">
               Avg Tuition Fee
             </span>
-            <GraduationCap className="w-4 h-4 text-slate-700" />
+            <GraduationCap className="w-4 h-4 text-slate-700 shrink-0" />
           </div>
-          <div className="text-2xl font-bold text-slate-900 mt-2">
+          <div className="text-xl sm:text-2xl font-bold text-slate-900 mt-2">
             £{avgFee.toLocaleString()}
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">Mean annual tuition benchmark</p>
+          <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1">Mean annual tuition benchmark</p>
         </div>
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 sm:gap-3 bg-white p-3 rounded-xl border border-slate-200">
         <div className="relative flex-1">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -278,11 +278,11 @@ export default function CourseManagementPage() {
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:flex items-center gap-2 w-full lg:w-auto">
           <select
             value={universityFilter}
             onChange={(e) => setUniversityFilter(e.target.value)}
-            className="border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700 max-w-[200px]"
+            className="w-full lg:max-w-[200px] border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700"
           >
             <option value="all">All Universities ({universities.length})</option>
             {universities.map((u) => (
@@ -295,7 +295,7 @@ export default function CourseManagementPage() {
           <select
             value={disciplineFilter}
             onChange={(e) => setDisciplineFilter(e.target.value)}
-            className="border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700"
+            className="w-full lg:w-auto border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700"
           >
             <option value="all">All Disciplines</option>
             {disciplines.map((d) => (
@@ -308,7 +308,7 @@ export default function CourseManagementPage() {
           <select
             value={placementFilter}
             onChange={(e) => setPlacementFilter(e.target.value)}
-            className="border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700"
+            className="w-full lg:w-auto border border-slate-200 rounded-lg text-xs px-3 py-2 outline-none focus:border-[#253775] bg-white text-slate-700"
           >
             <option value="all">Placement Track: Any</option>
             <option value="yes">With Placement</option>
@@ -317,13 +317,80 @@ export default function CourseManagementPage() {
         </div>
       </div>
 
-      {/* Main Table */}
+      {/* Main Directory: Mobile Cards + Desktop Table */}
       <AdminCard
         title="Curated Master's Courses"
         subtitle={`Showing ${filteredCourses.length} of ${courses.length} academic programs`}
       >
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+        {/* Mobile Cards (<= 767px) */}
+        <div className="md:hidden space-y-3">
+          {filteredCourses.length === 0 ? (
+            <div className="py-8 text-center text-slate-400 text-xs">
+              No academic courses match the selected search or filters.
+            </div>
+          ) : (
+            filteredCourses.map((c) => (
+              <div key={c.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="font-bold text-slate-900 text-xs leading-snug">{c.courseName}</div>
+                    <div className="text-[11px] text-blue-900 font-semibold flex items-center gap-1.5 mt-1">
+                      <UniversityBadge name={c.universityName} size="xs" />
+                      <span className="truncate">{c.universityName}</span>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => handleOpenEdit(c)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 rounded-lg text-[11px] font-semibold shrink-0"
+                  >
+                    <Edit className="w-3 h-3 text-slate-500" />
+                    <span>Edit</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/80 text-[11px]">
+                  <div className="bg-white p-2 rounded-lg border border-slate-200/70">
+                    <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Tuition</span>
+                    <span className="font-bold text-slate-900 block mt-0.5">
+                      {c.tuitionFeeCurrency === "GBP" ? "£" : "$"}
+                      {c.tuitionFee?.toLocaleString() || "28,000"}
+                    </span>
+                  </div>
+                  <div className="bg-white p-2 rounded-lg border border-slate-200/70">
+                    <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Duration</span>
+                    <span className="font-semibold text-slate-800 block mt-0.5">{c.durationYears} Yr</span>
+                    <span className="text-[10px] text-slate-500 block truncate">{c.intake || "Sep"}</span>
+                  </div>
+                  <div className="bg-white p-2 rounded-lg border border-slate-200/70">
+                    <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Criteria</span>
+                    <span className="font-semibold text-slate-800 block mt-0.5">IELTS {c.minIeltsScore || 6.5}</span>
+                    <span className="text-[10px] text-slate-500 block">CGPA {c.minCgpa || 6.5}</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px]">
+                  <span className="text-slate-500 font-medium">{c.discipline || "General"}</span>
+                  <div className="flex flex-wrap gap-1">
+                    {c.placementAvailable && (
+                      <span className="px-1.5 py-0.5 rounded font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        Placement
+                      </span>
+                    )}
+                    {c.scholarshipAvailable && (
+                      <span className="px-1.5 py-0.5 rounded font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                        Scholarship
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table (>= 768px) */}
+        <div className="hidden md:block overflow-x-auto">
+          <table className="w-full min-w-[860px] text-left text-xs">
             <thead className="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-y border-slate-200">
               <tr>
                 <th className="py-3 px-4">Program & University</th>
@@ -441,7 +508,7 @@ export default function CourseManagementPage() {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Discipline / Faculty
@@ -468,7 +535,7 @@ export default function CourseManagementPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Duration (Years)
@@ -509,7 +576,7 @@ export default function CourseManagementPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Min IELTS Score

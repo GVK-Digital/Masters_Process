@@ -27,25 +27,25 @@ export function AdminStatCard({
   delta,
 }: AdminStatCardProps) {
   const content = (
-    <div className="bg-white rounded-2xl border border-gvk-border p-4 sm:p-5 shadow-card hover:shadow-elevated transition-all flex flex-col justify-between group h-full">
-      <div className="flex items-start justify-between gap-3">
-        <div className="space-y-1">
-          <span className="text-[11px] uppercase font-bold tracking-wider text-gvk-text-secondary block">
+    <div className="bg-white rounded-2xl border border-gvk-border p-3.5 sm:p-5 shadow-card hover:shadow-elevated transition-all flex flex-col justify-between group h-full">
+      <div className="flex items-start justify-between gap-2 sm:gap-3">
+        <div className="space-y-1 min-w-0">
+          <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-gvk-text-secondary block leading-tight">
             {title}
           </span>
-          <div suppressHydrationWarning className="text-2xl sm:text-3xl font-black text-gvk-navy tracking-tight font-mono">
+          <div suppressHydrationWarning className="text-xl sm:text-3xl font-black text-gvk-navy tracking-tight font-mono">
             {value}
           </div>
         </div>
         <div
-          className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${iconBg} ${iconColor}`}
+          className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${iconBg} ${iconColor}`}
         >
-          <Icon className="w-5 h-5" />
+          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
         </div>
       </div>
 
       {(subtitle || delta || href) && (
-        <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+        <div className="pt-2.5 sm:pt-3 mt-2.5 sm:mt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] sm:text-xs">
           <span suppressHydrationWarning className="text-gvk-text-muted truncate">
             {delta ? (
               <span

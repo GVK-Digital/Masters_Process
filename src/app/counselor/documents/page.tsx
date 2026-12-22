@@ -71,11 +71,54 @@ export default function CounselorDocumentsPage() {
         </div>
       </div>
 
-      {/* Review Queue Table */}
+      {/* Review Queue: Mobile Cards + Desktop Table */}
       <div className="bg-white rounded-2xl border border-gvk-border shadow-card overflow-hidden">
         {pendingDocs.length > 0 ? (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+          <>
+            {/* Mobile Card View */}
+            <div className="md:hidden divide-y divide-gvk-border">
+              {pendingDocs.map((doc) => (
+                <div key={doc.id} className="p-4 space-y-2.5 text-xs">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <strong className="text-sm font-bold text-gvk-navy block">{doc.title}</strong>
+                      <span className="text-gvk-text-secondary text-[11px] capitalize">
+                        {doc.category.replace(/_/g, " ")} • {doc.studentName} ({doc.studentIdCode})
+                      </span>
+                    </div>
+                    <StatusBadge type="document" status={doc.verificationStatus} />
+                  </div>
+                  <div className="font-mono text-[11px] text-gvk-navy bg-slate-50 p-2 rounded-lg border border-slate-200 truncate">
+                    📄 {doc.fileName} (v{doc.latestVersion})
+                  </div>
+                  <div className="flex items-center justify-end gap-2 pt-1">
+                    <a
+                      href={`/api/documents/download?id=${doc.id}&studentId=${doc.studentId}`}
+                      download
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-gvk-border bg-slate-50 text-gvk-navy font-bold text-xs"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Download</span>
+                    </a>
+                    <Button
+                      onClick={() => {
+                        setReviewModalDoc(doc);
+                        setDecision("verified");
+                        setComments("");
+                      }}
+                      size="sm"
+                      className="font-bold text-xs"
+                    >
+                      Evaluate File
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full min-w-[780px] text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-slate-50 border-b border-gvk-border text-gvk-text-secondary font-bold uppercase tracking-wider text-[10px]">
                   <th className="py-3.5 px-4 sm:px-6">Document Title</th>
@@ -148,6 +191,7 @@ export default function CounselorDocumentsPage() {
               </tbody>
             </table>
           </div>
+          </>
         ) : (
           <div className="p-12 text-center text-xs text-gvk-text-secondary">
             {assignedStudents.length === 0 ? (

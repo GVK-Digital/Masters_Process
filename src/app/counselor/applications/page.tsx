@@ -387,10 +387,68 @@ export default function CounselorApplicationsPage() {
         </div>
       </div>
 
-      {/* Applications Table */}
-      <div className="bg-white rounded-2xl border border-gvk-border shadow-card overflow-hidden">
+      {/* Applications Mobile Cards (<= 767px) */}
+      <div className="md:hidden space-y-3">
+        {filteredApps.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-gvk-border p-10 text-center text-gvk-text-muted">
+            <GraduationCap className="w-10 h-10 mx-auto mb-2 opacity-40 text-gvk-navy" />
+            <p className="font-bold text-gvk-navy text-sm">
+              {applications.length === 0 ? "No Applications Lodged Yet" : "No Matching Applications Found"}
+            </p>
+          </div>
+        ) : (
+          filteredApps.map((app) => (
+            <div key={app.id} className="bg-white rounded-2xl border border-gvk-border p-4 shadow-card space-y-3 text-xs">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <UniversityBadge name={app.universityName} country={app.country} size="sm" showCountryFlag />
+                  <div className="min-w-0">
+                    <strong className="text-sm font-bold text-gvk-navy block leading-snug">{app.universityName}</strong>
+                    <span className="text-gvk-text-secondary text-[11px]">
+                      {app.country} • Ref: <span className="font-mono">{app.appRefNumber || "Awaiting"}</span>
+                    </span>
+                  </div>
+                </div>
+                <StatusBadge type="application" status={app.currentStatus} />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 text-[11px]">
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/70">
+                  <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Student</span>
+                  <strong className="text-gvk-navy block truncate">{app.studentName}</strong>
+                  <span className="font-mono text-[10px] text-slate-500">{app.studentIdCode}</span>
+                </div>
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/70">
+                  <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Course & Intake</span>
+                  <strong className="text-gvk-navy block truncate">{app.courseName}</strong>
+                  <span className="text-[10px] text-slate-500">{app.intake}</span>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => handleInitiateDelete(app)}
+                  className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg border border-rose-200"
+                  title="Remove application"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+                <Link href={`/counselor/students/${app.studentId}?tab=applications`}>
+                  <Button variant="outline" size="sm" className="font-bold text-xs">
+                    Open Workspace
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Applications Table (Desktop >= 768px) */}
+      <div className="hidden md:block bg-white rounded-2xl border border-gvk-border shadow-card overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full min-w-[880px] text-left border-collapse text-xs">
             <thead>
               <tr className="bg-slate-50 border-b border-gvk-border text-gvk-text-secondary font-bold uppercase tracking-wider text-[10px]">
                 <th className="py-3.5 px-4 sm:px-6">University & Campus</th>
