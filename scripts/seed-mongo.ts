@@ -13,6 +13,7 @@ async function seed() {
       { name: "counselor_profiles", data: initialStore.counselorProfiles },
       { name: "counselor_assignments", data: initialStore.counselorAssignments },
       { name: "universities", data: initialStore.universities },
+      { name: "courses", data: initialStore.courses || [] },
       { name: "applications", data: initialStore.applications },
       { name: "documents", data: initialStore.documents },
       { name: "journey_records", data: initialStore.journeyRecords },
@@ -21,6 +22,8 @@ async function seed() {
       { name: "loan_cases", data: initialStore.loanCases },
       { name: "counselor_internal_notes", data: initialStore.counselorInternalNotes },
       { name: "messages", data: initialStore.messages },
+      { name: "admin_counselor_messages", data: initialStore.adminCounselorMessages || [] },
+      { name: "counselor_peer_messages", data: initialStore.counselorPeerMessages || [] },
       { name: "notifications", data: initialStore.notifications },
       { name: "activity_logs", data: initialStore.activityLogs },
     ];
@@ -49,11 +52,13 @@ async function seed() {
     // Create helpful indices
     await db.collection("users").createIndex({ email: 1 });
     await db.collection("student_profiles").createIndex({ studentIdCode: 1 });
+    await db.collection("counselor_profiles").createIndex({ employeeIdCode: 1 });
     await db.collection("applications").createIndex({ studentId: 1 });
     await db.collection("journey_records").createIndex({ studentId: 1, stageNumber: 1 });
     await db.collection("documents").createIndex({ studentId: 1 });
     await db.collection("tasks").createIndex({ studentId: 1 });
     await db.collection("messages").createIndex({ studentId: 1 });
+    await db.collection("courses").createIndex({ universityName: 1 });
     await db.collection("activity_logs").createIndex({ createdAt: -1 });
 
     console.log("✓ MongoDB Indices created successfully.");

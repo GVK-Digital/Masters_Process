@@ -2,12 +2,12 @@ const dns = require('dns');
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 const { MongoClient } = require('mongodb');
 
-const uri = 'mongodb+srv://shivamudhiraj2610_db_user:shiva1275@master-application-proc.nycldq6.mongodb.net/gvk_masters?retryWrites=true&w=majority';
+const uri = process.env.MONGODB_URI || 'mongodb+srv://myworkspacegvkdigital_db_user:PJ5LJmgI13DuHezR@gvk-resorts.4egxvql.mongodb.net/GVK-Masters-process?retryWrites=true&w=majority&appName=gvk-resorts';
 
 async function run() {
   const client = new MongoClient(uri);
   await client.connect();
-  const db = client.db('gvk_masters');
+  const db = client.db(process.env.MONGODB_DB || 'GVK-Masters-process');
 
   const res = await db.collection('tasks').deleteMany({
     $or: [

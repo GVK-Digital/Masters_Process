@@ -1,14 +1,107 @@
 import { getDb } from "@/lib/mongodb";
-import { DbStore } from "@/lib/data/store";
+import { DbStore, initialStore } from "@/lib/data/store";
 import { ALL_GLOBAL_UNIVERSITIES } from "@/lib/data/universities";
-import { ApplicationStatus, JourneyStageStatus, MockInterviewOutcome, TaskPriority } from "@/types/database.types";
+import { ApplicationStatus, JourneyStageStatus, MockInterviewOutcome, TaskPriority, TaskStatus } from "@/types/database.types";
 import { ActivityLogItem, DocumentVaultItem, MockInterviewItem } from "@/types/domain";
+
+let activeSeedPromise: Promise<void> | null = null;
+let lastServerHydrationAt = 0;
+
+/**
+ * Ensures the connected MongoDB database (GVK-Masters-process) is initialized with seed records and indices
+ * if the core identity collections are empty (safe for cold starts on a new cluster/database).
+ */
+export async function ensureMongoSeeded(force: boolean = false): Promise<void> {
+  if (!force && activeSeedPromise) {
+    return activeSeedPromise;
+  }
+
+  const runSeed = async () => {
+    const db = await getDb();
+
+    if (!force) {
+      const [usersCount, counselorsCount] = await Promise.all([
+        db.collection("users").countDocuments(),
+        db.collection("counselor_profiles").countDocuments(),
+      ]);
+      if (usersCount > 0 && counselorsCount > 0) {
+        return;
+      }
+    }
+
+    const now = new Date().toISOString();
+    const collections: Array<{ name: string; data: any[] | undefined }> = [
+      { name: "users", data: initialStore.users },
+      { name: "student_profiles", data: initialStore.studentProfiles },
+      { name: "counselor_profiles", data: initialStore.counselorProfiles },
+      { name: "counselor_assignments", data: initialStore.counselorAssignments },
+      { name: "universities", data: initialStore.universities },
+      { name: "courses", data: initialStore.courses },
+      { name: "applications", data: initialStore.applications },
+      { name: "documents", data: initialStore.documents },
+      { name: "journey_records", data: initialStore.journeyRecords },
+      { name: "tasks", data: initialStore.tasks },
+      { name: "mock_interviews", data: initialStore.mockInterviews },
+      { name: "loan_cases", data: initialStore.loanCases },
+      { name: "counselor_internal_notes", data: initialStore.counselorInternalNotes },
+      { name: "messages", data: initialStore.messages },
+      { name: "admin_counselor_messages", data: initialStore.adminCounselorMessages },
+      { name: "counselor_peer_messages", data: initialStore.counselorPeerMessages },
+      { name: "notifications", data: initialStore.notifications },
+      { name: "activity_logs", data: initialStore.activityLogs },
+    ];
+
+    for (const col of collections) {
+      const collection = db.collection(col.name);
+      if (force) {
+        await collection.deleteMany({});
+      } else {
+        const existingCount = await collection.countDocuments();
+        if (existingCount > 0) continue;
+      }
+      if (col.data && col.data.length > 0) {
+        const docs = col.data.map((item: any) => {
+          const { _id, ...rest } = item;
+          return {
+            ...rest,
+            createdAt: rest.createdAt || now,
+            updatedAt: rest.updatedAt || now,
+          };
+        });
+        await collection.insertMany(docs);
+      }
+    }
+
+    await Promise.all([
+      db.collection("users").createIndex({ email: 1 }),
+      db.collection("student_profiles").createIndex({ studentIdCode: 1 }),
+      db.collection("counselor_profiles").createIndex({ employeeIdCode: 1 }),
+      db.collection("applications").createIndex({ studentId: 1 }),
+      db.collection("journey_records").createIndex({ studentId: 1, stageNumber: 1 }),
+      db.collection("documents").createIndex({ studentId: 1 }),
+      db.collection("tasks").createIndex({ studentId: 1 }),
+      db.collection("messages").createIndex({ studentId: 1 }),
+      db.collection("courses").createIndex({ universityName: 1 }),
+      db.collection("activity_logs").createIndex({ createdAt: -1 }),
+    ]);
+  };
+
+  if (force) {
+    return runSeed();
+  }
+
+  activeSeedPromise = runSeed().finally(() => {
+    activeSeedPromise = null;
+  });
+  return activeSeedPromise;
+}
 
 /**
  * Fetches the entire current state from MongoDB Atlas.
  */
 export async function getStoreFromMongo(): Promise<DbStore> {
   const db = await getDb();
+  await ensureMongoSeeded(false);
 
   const [
     users,
@@ -16,6 +109,7 @@ export async function getStoreFromMongo(): Promise<DbStore> {
     counselorProfiles,
     counselorAssignments,
     universities,
+    courses,
     applications,
     documents,
     journeyRecords,
@@ -27,12 +121,14 @@ export async function getStoreFromMongo(): Promise<DbStore> {
     notifications,
     activityLogs,
     adminCounselorMessages,
+    counselorPeerMessages,
   ] = await Promise.all([
     db.collection("users").find({}).toArray(),
     db.collection("student_profiles").find({}).toArray(),
     db.collection("counselor_profiles").find({}).toArray(),
     db.collection("counselor_assignments").find({}).toArray(),
     db.collection("universities").find({}).toArray(),
+    db.collection("courses").find({}).toArray(),
     db.collection("applications").find({}).toArray(),
     db.collection("documents").find({}).toArray(),
     db.collection("journey_records").find({}).sort({ stageNumber: 1 }).toArray(),
@@ -44,6 +140,7 @@ export async function getStoreFromMongo(): Promise<DbStore> {
     db.collection("notifications").find({}).sort({ createdAt: -1 }).toArray(),
     db.collection("activity_logs").find({}).sort({ createdAt: -1 }).toArray(),
     db.collection("admin_counselor_messages").find({}).sort({ createdAt: 1 }).toArray(),
+    db.collection("counselor_peer_messages").find({}).sort({ createdAt: 1 }).toArray(),
   ]);
 
   // Strip MongoDB's native _id from objects to match clean domain types
@@ -57,13 +154,10 @@ export async function getStoreFromMongo(): Promise<DbStore> {
   const sortedJourney = rawJourney.sort((a: any, b: any) => a.stageNumber - b.stageNumber);
 
   const mappedOfficialUniversities = ALL_GLOBAL_UNIVERSITIES.map((u, i) => ({
+    ...u,
     id: u.id || `univ-${String(i + 1).padStart(2, "0")}`,
     catalogNo: u.catalogNo || (i + 1),
-    name: u.name,
-    country: u.country,
-    city: u.city,
     campus: "Main Campus",
-    ranking: u.ranking,
     qsRankDisplay: u.qsRankDisplay || `#${u.ranking}`,
     theRankDisplay: u.theRankDisplay || "Top Global",
     typeGroup: u.typeGroup || (u.russellGroup ? "Public (Russell Group)" : "Public"),
@@ -72,9 +166,6 @@ export async function getStoreFromMongo(): Promise<DbStore> {
     mainIntakes: u.mainIntakes || "Sep, Jan",
     typicalIelts: u.typicalIelts || u.minIelts,
     keyStrengths: u.keyStrengths || u.course,
-    tier: u.tier,
-    russellGroup: u.russellGroup,
-    websiteUrl: u.websiteUrl,
     minCgpa: u.minCgpa || "60%",
     minIelts: u.minIelts || "6.5",
     intakeDeadlines: u.mainIntakes ? `Intakes: ${u.mainIntakes}` : "Sep, Jan: Rolling",
@@ -100,12 +191,19 @@ export async function getStoreFromMongo(): Promise<DbStore> {
     }).catch(console.error);
   }
 
+  let finalCourses = clean(courses) as any[];
+  if (finalCourses.length === 0 && initialStore.courses && initialStore.courses.length > 0) {
+    finalCourses = initialStore.courses;
+    db.collection("courses").insertMany(initialStore.courses).catch(console.error);
+  }
+
   return {
     users: clean(users) as any,
     studentProfiles: clean(studentProfiles) as any,
     counselorProfiles: clean(counselorProfiles) as any,
     counselorAssignments: clean(counselorAssignments) as any,
     universities: finalUniversities as any,
+    courses: finalCourses as any,
     applications: clean(applications) as any,
     documents: clean(documents) as any,
     journeyRecords: sortedJourney as any,
@@ -119,7 +217,30 @@ export async function getStoreFromMongo(): Promise<DbStore> {
     notifications: clean(notifications) as any,
     activityLogs: clean(activityLogs) as any,
     adminCounselorMessages: clean(adminCounselorMessages) as any,
+    counselorPeerMessages: clean(counselorPeerMessages) as any,
   };
+}
+
+/**
+ * Hydrates global.__GVK_STORE__ on the server from MongoDB Atlas so Server Actions
+ * (login, account activation, password reset) operate on live database state.
+ */
+export async function hydrateServerStoreFromMongo(force: boolean = false): Promise<void> {
+  const now = Date.now();
+  if (!force && now - lastServerHydrationAt < 2000 && global.__GVK_STORE__) {
+    return;
+  }
+  try {
+    const mongoStore = await getStoreFromMongo();
+    if (!global.__GVK_STORE__) {
+      global.__GVK_STORE__ = mongoStore;
+    } else {
+      Object.assign(global.__GVK_STORE__, mongoStore);
+    }
+    lastServerHydrationAt = Date.now();
+  } catch (err) {
+    console.warn("[Mongo Server Hydration Deferred]:", err);
+  }
 }
 
 /**
@@ -470,13 +591,14 @@ export async function shortlistUniversityInMongo(
   country: string,
   courseName: string,
   tuitionFee: number,
-  tier: string
+  tier: string,
+  appId?: string
 ) {
   const db = await getDb();
   const now = new Date().toISOString();
 
   const newApp = {
-    id: `app-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+    id: appId || `app-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
     studentId,
     universityId: `uni-${universityName.toLowerCase().replace(/[^a-z0-9]/g, "").substring(0, 8)}`,
     universityName,
@@ -486,20 +608,24 @@ export async function shortlistUniversityInMongo(
     appRefNumber: `GVK-${Date.now().toString().slice(-5)}`,
     tuitionFeeCurrency: "GBP",
     tuitionFeeAmount: tuitionFee,
-    applicationFee: 75,
+    applicationFee: 50,
     submissionDate: now.split("T")[0],
-    currentStatus: "under_review",
+    currentStatus: "shortlisted",
     offerType: "none",
     depositAmount: 2000,
     depositStatus: "pending",
     isFinalDestination: false,
     decisionStatus: "pending",
-    counselorRemarks: `Shortlisted by student (${tier.toUpperCase()} tier). Counselor preparing portal documentation.`,
+    counselorRemarks: `Candidate shortlisted ${universityName} for Masters in ${country} (${tier.toUpperCase()} tier).`,
     updatedAt: now,
     createdAt: now,
   };
 
-  await db.collection("applications").insertOne(newApp as any);
+  await db.collection("applications").updateOne(
+    { id: newApp.id },
+    { $set: newApp as any },
+    { upsert: true }
+  );
 
   await logActivityInMongo({
     id: `act-${Date.now()}`,
@@ -1378,6 +1504,221 @@ export async function updateUniversityInMongo(id: string, updates: any) {
     entityType: "university",
     entityId: id,
   });
+  return { success: true };
+}
+
+/**
+ * Add Course in MongoDB
+ */
+export async function addCourseInMongo(course: any) {
+  const db = await getDb();
+  const now = new Date().toISOString();
+  const newCourse = {
+    ...course,
+    createdAt: now,
+    updatedAt: now,
+  };
+  await db.collection("courses").updateOne(
+    { id: newCourse.id },
+    { $set: newCourse },
+    { upsert: true }
+  );
+  return newCourse;
+}
+
+/**
+ * Update Course in MongoDB
+ */
+export async function updateCourseInMongo(id: string, updates: any) {
+  const db = await getDb();
+  const now = new Date().toISOString();
+  await db.collection("courses").updateOne(
+    { id },
+    { $set: { ...updates, updatedAt: now } }
+  );
+  return { success: true };
+}
+
+/**
+ * Update Student Profile & Credentials in MongoDB
+ */
+export async function updateStudentProfileInMongo(studentId: string, updates: any) {
+  const db = await getDb();
+  const now = new Date().toISOString();
+  const { email, password, status, ...profileUpdates } = updates || {};
+
+  const userUpdates: any = { updatedAt: now };
+  if (email) userUpdates.email = email.trim().toLowerCase();
+  if (password) userUpdates.passwordHash = password.trim();
+  if (status) userUpdates.status = status;
+
+  if (Object.keys(userUpdates).length > 1) {
+    await db.collection("users").updateMany({ id: studentId }, { $set: userUpdates });
+  }
+  if (Object.keys(profileUpdates).length > 0) {
+    await db.collection("student_profiles").updateOne(
+      { id: studentId },
+      { $set: { ...profileUpdates, updatedAt: now } }
+    );
+  }
+  return { success: true };
+}
+
+/**
+ * Update Counselor Profile & Credentials in MongoDB
+ */
+export async function updateCounselorProfileInMongo(counselorId: string, updates: any) {
+  const db = await getDb();
+  const now = new Date().toISOString();
+  const { email, password, status, name, specialization, officeHours, ...profileUpdates } = updates || {};
+
+  if (name) {
+    const parts = name.trim().split(" ");
+    profileUpdates.firstName = parts[0] || profileUpdates.firstName;
+    profileUpdates.lastName = parts.slice(1).join(" ") || profileUpdates.lastName;
+  }
+  if (specialization) {
+    profileUpdates.specializationCountries = [specialization];
+  }
+  if (officeHours) {
+    profileUpdates.officeHours = officeHours;
+  }
+
+  const userUpdates: any = { updatedAt: now };
+  if (email) userUpdates.email = email.trim().toLowerCase();
+  if (password) userUpdates.passwordHash = password.trim();
+  if (status) {
+    userUpdates.status = status;
+    profileUpdates.isActive = status === "active";
+  }
+
+  if (Object.keys(userUpdates).length > 1) {
+    await db.collection("users").updateMany({ id: counselorId }, { $set: userUpdates });
+  }
+  if (Object.keys(profileUpdates).length > 0) {
+    await db.collection("counselor_profiles").updateOne(
+      { id: counselorId },
+      { $set: { ...profileUpdates, updatedAt: now } }
+    );
+  }
+  return { success: true };
+}
+
+/**
+ * Update User Password in MongoDB
+ */
+export async function updateUserPasswordInMongo(userId: string, passwordHash: string) {
+  const db = await getDb();
+  const now = new Date().toISOString();
+  await db.collection("users").updateMany(
+    { id: userId },
+    { $set: { passwordHash, updatedAt: now } }
+  );
+  return { success: true };
+}
+
+/**
+ * Update Task Status in MongoDB
+ */
+export async function updateTaskStatusInMongo(taskId: string, status: TaskStatus, adminNotes?: string) {
+  const db = await getDb();
+  const now = new Date().toISOString();
+  const updateFields: any = { status, updatedAt: now };
+  if (adminNotes !== undefined) {
+    updateFields.studentSubmissionNotes = adminNotes;
+  }
+  await db.collection("tasks").updateOne({ id: taskId }, { $set: updateFields });
+  return { success: true };
+}
+
+/**
+ * Activate Student Account in MongoDB
+ */
+export async function activateStudentInMongo(activationCode: string, newPassword: string) {
+  const db = await getDb();
+  const now = new Date().toISOString();
+  const cleanCode = (activationCode || "").trim().toUpperCase();
+
+  const studentProfile = await db.collection("student_profiles").findOne({
+    activationCode: { $regex: new RegExp(`^${cleanCode}$`, "i") },
+  });
+
+  if (studentProfile) {
+    await db.collection("student_profiles").updateOne(
+      { id: studentProfile.id },
+      { $set: { isActivated: true, updatedAt: now } }
+    );
+    await db.collection("users").updateMany(
+      { id: studentProfile.id },
+      { $set: { status: "active", passwordHash: newPassword, isActivated: true, updatedAt: now } }
+    );
+  } else {
+    await db.collection("users").updateMany(
+      { activationCode: { $regex: new RegExp(`^${cleanCode}$`, "i") } },
+      { $set: { status: "active", passwordHash: newPassword, isActivated: true, updatedAt: now } }
+    );
+  }
+  return { success: true };
+}
+
+/**
+ * Suspend User in MongoDB
+ */
+export async function suspendUserInMongo(userId: string, role?: string) {
+  const db = await getDb();
+  const now = new Date().toISOString();
+  await db.collection("users").updateMany({ id: userId }, { $set: { status: "suspended", updatedAt: now } });
+  if (role === "counselor") {
+    await db.collection("counselor_profiles").updateOne({ id: userId }, { $set: { isActive: false, updatedAt: now } });
+  }
+  return { success: true };
+}
+
+/**
+ * Reactivate User in MongoDB
+ */
+export async function reactivateUserInMongo(userId: string, role?: string) {
+  const db = await getDb();
+  const now = new Date().toISOString();
+  await db.collection("users").updateMany({ id: userId }, { $set: { status: "active", updatedAt: now } });
+  if (role === "counselor") {
+    await db.collection("counselor_profiles").updateOne({ id: userId }, { $set: { isActive: true, updatedAt: now } });
+  }
+  return { success: true };
+}
+
+/**
+ * Delete Student and Associated Records from MongoDB
+ */
+export async function deleteStudentInMongo(studentId: string) {
+  const db = await getDb();
+  await Promise.all([
+    db.collection("student_profiles").deleteMany({ id: studentId }),
+    db.collection("users").deleteMany({ id: studentId }),
+    db.collection("applications").deleteMany({ studentId }),
+    db.collection("tasks").deleteMany({ studentId }),
+    db.collection("documents").deleteMany({ studentId }),
+    db.collection("journey_records").deleteMany({ studentId }),
+    db.collection("counselor_assignments").deleteMany({ studentId }),
+    db.collection("mock_interviews").deleteMany({ studentId }),
+    db.collection("loan_cases").deleteMany({ studentId }),
+    db.collection("messages").deleteMany({ studentId }),
+    db.collection("counselor_internal_notes").deleteMany({ studentId }),
+  ]);
+  return { success: true };
+}
+
+/**
+ * Delete Counselor and Clean Up Assignments from MongoDB
+ */
+export async function deleteCounselorInMongo(counselorId: string) {
+  const db = await getDb();
+  await Promise.all([
+    db.collection("counselor_profiles").deleteMany({ id: counselorId }),
+    db.collection("users").deleteMany({ id: counselorId }),
+    db.collection("counselor_assignments").deleteMany({ counselorId }),
+    db.collection("admin_counselor_messages").deleteMany({ counselorId }),
+  ]);
   return { success: true };
 }
 

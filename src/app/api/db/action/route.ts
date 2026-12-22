@@ -33,6 +33,17 @@ import {
   deleteApplicationInMongo,
   markPrerequisiteStagesCompletedInMongo,
   markStageOfflineCompletedInMongo,
+  addCourseInMongo,
+  updateCourseInMongo,
+  updateStudentProfileInMongo,
+  updateCounselorProfileInMongo,
+  updateUserPasswordInMongo,
+  updateTaskStatusInMongo,
+  activateStudentInMongo,
+  suspendUserInMongo,
+  reactivateUserInMongo,
+  deleteStudentInMongo,
+  deleteCounselorInMongo,
 } from "@/lib/db/mongoStore";
 
 export const dynamic = "force-dynamic";
@@ -92,8 +103,8 @@ export async function POST(req: NextRequest) {
       }
 
       case "shortlist_university": {
-        const { studentId, universityName, country, courseName, tuitionFee, tier } = payload;
-        result = await shortlistUniversityInMongo(studentId, universityName, country, courseName, tuitionFee, tier);
+        const { id, studentId, universityName, country, courseName, tuitionFee, tier } = payload;
+        result = await shortlistUniversityInMongo(studentId, universityName, country, courseName, tuitionFee, tier, id);
         break;
       }
 
@@ -133,6 +144,36 @@ export async function POST(req: NextRequest) {
         break;
       }
 
+      case "add_course": {
+        const { course } = payload;
+        result = await addCourseInMongo(course);
+        break;
+      }
+
+      case "update_course": {
+        const { id, updates } = payload;
+        result = await updateCourseInMongo(id, updates);
+        break;
+      }
+
+      case "update_student_profile": {
+        const { studentId, updates } = payload;
+        result = await updateStudentProfileInMongo(studentId, updates);
+        break;
+      }
+
+      case "update_counselor_profile": {
+        const { counselorId, updates } = payload;
+        result = await updateCounselorProfileInMongo(counselorId, updates);
+        break;
+      }
+
+      case "update_user_password": {
+        const { userId, passwordHash } = payload;
+        result = await updateUserPasswordInMongo(userId, passwordHash);
+        break;
+      }
+
       case "upload_document": {
         const { document } = payload;
         result = await uploadDocumentInMongo(document);
@@ -160,6 +201,12 @@ export async function POST(req: NextRequest) {
       case "complete_task": {
         const { taskId, counselorId } = payload;
         result = await completeTaskInMongo(taskId, counselorId);
+        break;
+      }
+
+      case "update_task_status": {
+        const { taskId, status, adminNotes } = payload;
+        result = await updateTaskStatusInMongo(taskId, status, adminNotes);
         break;
       }
 
@@ -321,7 +368,7 @@ export async function POST(req: NextRequest) {
             (studentProfile as any).isActivated = true;
           }
         }
-        result = { success: true };
+        result = await activateStudentInMongo(activationCode, newPassword);
         break;
       }
 
@@ -335,7 +382,7 @@ export async function POST(req: NextRequest) {
             if (c) c.isActive = false;
           }
         }
-        result = { success: true };
+        result = await suspendUserInMongo(userId, role);
         break;
       }
 
@@ -349,7 +396,7 @@ export async function POST(req: NextRequest) {
             if (c) c.isActive = true;
           }
         }
-        result = { success: true };
+        result = await reactivateUserInMongo(userId, role);
         break;
       }
 
@@ -364,7 +411,7 @@ export async function POST(req: NextRequest) {
           global.__GVK_STORE__.journeyRecords = global.__GVK_STORE__.journeyRecords.filter((j) => j.studentId !== studentId);
           global.__GVK_STORE__.counselorAssignments = global.__GVK_STORE__.counselorAssignments.filter((ca) => ca.studentId !== studentId);
         }
-        result = { success: true };
+        result = await deleteStudentInMongo(studentId);
         break;
       }
 
@@ -375,7 +422,7 @@ export async function POST(req: NextRequest) {
           global.__GVK_STORE__.users = global.__GVK_STORE__.users.filter((u) => u.id !== counselorId);
           global.__GVK_STORE__.counselorAssignments = global.__GVK_STORE__.counselorAssignments.filter((ca) => ca.counselorId !== counselorId);
         }
-        result = { success: true };
+        result = await deleteCounselorInMongo(counselorId);
         break;
       }
 

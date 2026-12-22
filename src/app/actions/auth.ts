@@ -3,6 +3,11 @@
 import { redirect } from "next/navigation";
 import { dataStore } from "@/lib/data/store";
 import { setSession, clearSession } from "@/lib/auth/session";
+import {
+  activateStudentInMongo,
+  hydrateServerStoreFromMongo,
+  updateUserPasswordInMongo,
+} from "@/lib/db/mongoStore";
 import { UserRole } from "@/types/database.types";
 import { CurrentUser } from "@/types/domain";
 
@@ -94,7 +99,8 @@ export async function loginAction(prevState: AuthState | null, formData: FormDat
     redirect("/admin/dashboard");
   }
 
-  // 2. Student & Counselor Authentication
+  // 2. Student & Counselor Authentication (hydrate latest accounts from MongoDB first)
+  await hydrateServerStoreFromMongo();
   const user = dataStore.authenticate(identifier, role);
 
   if (!user) {
@@ -219,6 +225,7 @@ export async function quickDemoLogin(targetRole: "student" | "counselor" | "admi
       ? "GVK-STU-2026-0042"
       : "GVK-EMP-001";
 
+  await hydrateServerStoreFromMongo();
   const user = dataStore.authenticate(identifier, targetRole);
 
   if (user) {
@@ -297,9 +304,15 @@ export async function activateAccountAction(
   }
 
   try {
+    await hydrateServerStoreFromMongo();
     const res = dataStore.activateStudentAccount(token, password);
     if (!res.success) {
       return { success: false, error: res.error };
+    }
+    try {
+      await activateStudentInMongo(token, password);
+    } catch (e) {
+      console.warn("[Mongo activate_student server sync deferred]:", e);
     }
     return {
       success: true,
@@ -326,6 +339,7 @@ export async function requestPasswordResetOtpAction(
   userName?: string;
   identifierCode?: string;
 }> {
+  await hydrateServerStoreFromMongo();
   const result = dataStore.requestPasswordResetOtp(emailOrId, role as any);
   if (!result.success) {
     return { success: false, error: result.error };
@@ -365,6 +379,7 @@ export async function completePasswordResetAndLoginAction(payload: {
   error?: string;
   redirectUrl?: string;
 }> {
+  await hydrateServerStoreFromMongo();
   const { userId, newPassword, skipChange } = payload;
   const user = dataStore.getUserById(userId);
   if (!user) {
@@ -379,6 +394,11 @@ export async function completePasswordResetAndLoginAction(payload: {
     const updated = dataStore.resetPassword(userId, newPassword);
     if (!updated) {
       return { success: false, error: "Failed to update password. Please try again." };
+    }
+    try {
+      await updateUserPasswordInMongo(userId, newPassword.trim());
+    } catch (e) {
+      console.warn("[Mongo password reset server sync deferred]:", e);
     }
   }
 

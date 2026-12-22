@@ -14,10 +14,10 @@ if (typeof window === "undefined") {
 }
 
 const DEFAULT_URI =
-  "mongodb+srv://shivamudhiraj2610_db_user:shiva1275@master-application-proc.nycldq6.mongodb.net/gvk_masters?retryWrites=true&w=majority";
+  "mongodb+srv://myworkspacegvkdigital_db_user:PJ5LJmgI13DuHezR@gvk-resorts.4egxvql.mongodb.net/GVK-Masters-process?retryWrites=true&w=majority&appName=gvk-resorts";
 
 const uri = process.env.MONGODB_URI || DEFAULT_URI;
-const dbName = process.env.MONGODB_DB || "gvk_masters";
+const dbName = process.env.MONGODB_DB || "GVK-Masters-process";
 
 const options = {
   maxPoolSize: 10,

@@ -33,12 +33,14 @@ import {
 export default function AdminDashboardPage() {
   const [students, setStudents] = useState(() => dataStore.getAllStudents());
   const [counselors, setCounselors] = useState(() => dataStore.getAllCounselors());
+  const [universities, setUniversities] = useState(() => dataStore.getAllUniversities());
   const [applications, setApplications] = useState(() => dataStore.getAllApplications());
   const [documents, setDocuments] = useState(() => dataStore.getAllPendingReviewDocuments());
   const [tasks, setTasks] = useState(() => dataStore.getAllCounselorTasks());
   const [interviews, setInterviews] = useState(() => dataStore.getAllMockInterviews());
   const [loans, setLoans] = useState(() => dataStore.getAllLoanCases());
   const [activities, setActivities] = useState(() => dataStore.getActivityLogs().slice(0, 8));
+  const [allActivitiesCount, setAllActivitiesCount] = useState(() => dataStore.getActivityLogs().length);
   const [adminCounselorMessages, setAdminCounselorMessages] = useState(() =>
     dataStore.getAllAdminCounselorMessages("admin")
   );
@@ -47,12 +49,15 @@ export default function AdminDashboardPage() {
     const update = () => {
       setStudents([...dataStore.getAllStudents()]);
       setCounselors([...dataStore.getAllCounselors()]);
+      setUniversities([...dataStore.getAllUniversities()]);
       setApplications([...dataStore.getAllApplications()]);
       setDocuments([...dataStore.getAllPendingReviewDocuments()]);
       setTasks([...dataStore.getAllCounselorTasks()]);
       setInterviews([...dataStore.getAllMockInterviews()]);
       setLoans([...dataStore.getAllLoanCases()]);
-      setActivities([...dataStore.getActivityLogs().slice(0, 8)]);
+      const allLogs = dataStore.getActivityLogs();
+      setActivities([...allLogs.slice(0, 8)]);
+      setAllActivitiesCount(allLogs.length);
       setAdminCounselorMessages([...dataStore.getAllAdminCounselorMessages("admin")]);
     };
     const unsubscribe = dataStore.subscribe(update);
@@ -275,8 +280,8 @@ export default function AdminDashboardPage() {
           />
           <AdminStatCard
             title="UK Institutions"
-            value={Object.keys(appsByCountry).length > 0 ? "48 Catalog" : "0"}
-            subtitle="Russell Group & Tier 1"
+            value={universities.filter((u) => (u.country || "").toLowerCase().includes("united kingdom") || (u.country || "").toLowerCase() === "uk").length}
+            subtitle={`${universities.length} Total Global Catalog`}
             icon={Globe2}
             href="/admin/universities"
             iconBg="bg-blue-50"
@@ -284,7 +289,7 @@ export default function AdminDashboardPage() {
           />
           <AdminStatCard
             title="Audit Trail Logs"
-            value={activities.length > 0 ? "10+ Events" : "0"}
+            value={`${allActivitiesCount} Events`}
             subtitle="Immutable Audit Active"
             icon={ShieldCheck}
             href="/admin/activity"

@@ -2434,6 +2434,7 @@ export const dataStore = {
       entityType: "course",
       entityId: id,
     });
+    dispatchMongoAction("add_course", { course: newCourse });
     broadcastStoreChange("COURSE_CREATED", { course: newCourse });
     return newCourse;
   },
@@ -2452,6 +2453,7 @@ export const dataStore = {
       entityType: "course",
       entityId: id,
     });
+    dispatchMongoAction("update_course", { id, updates });
     broadcastStoreChange("COURSE_UPDATED", { course });
     return course;
   },
@@ -2490,6 +2492,7 @@ export const dataStore = {
       entityType: "student_profile",
       entityId: studentId,
     });
+    dispatchMongoAction("update_student_profile", { studentId, updates });
     broadcastStoreChange("STUDENT_UPDATED", { student });
     return student;
   },
@@ -2542,6 +2545,7 @@ export const dataStore = {
       entityType: "counselor_profile",
       entityId: counselorId,
     });
+    dispatchMongoAction("update_counselor_profile", { counselorId, updates });
     broadcastStoreChange("COUNSELOR_UPDATED", { counselor });
     return counselor;
   },
@@ -3245,6 +3249,7 @@ export const dataStore = {
     });
 
     dispatchMongoAction("create_application", { application: newApp });
+    broadcastStoreChange("APPLICATION_CREATED", { application: newApp });
 
     return newApp;
   },
@@ -3264,6 +3269,7 @@ export const dataStore = {
       });
 
       dispatchMongoAction("delete_application", { applicationId: appId });
+      broadcastStoreChange("APPLICATION_DELETED", { applicationId: appId });
 
       return true;
     }
@@ -3411,17 +3417,19 @@ export const dataStore = {
       newValue: { universityName, country, tier },
     });
 
+    const assignedCounselorId = this.getAssignedCounselor(studentId)?.id || "usr-counselor-01";
     store.notifications.push({
       id: `notif-${Date.now()}`,
-      userId: "usr-counselor-01",
+      userId: assignedCounselorId,
       title: `University Shortlisted: ${universityName}`,
-      message: `Rahul Sharma added ${universityName} to their university shortlist for ${country}.`,
+      message: `${this.getStudentProfile(studentId)?.firstName || "Student"} added ${universityName} to their university shortlist for ${country}.`,
       category: "application",
       isRead: false,
       createdAt: new Date().toISOString(),
     });
 
     dispatchMongoAction("shortlist_university", {
+      id: newApp.id,
       studentId,
       universityName,
       country,
@@ -3429,6 +3437,7 @@ export const dataStore = {
       tuitionFee,
       tier,
     });
+    broadcastStoreChange("UNIVERSITY_SHORTLISTED", { studentId, universityName });
 
     return newApp;
   },
@@ -3475,9 +3484,10 @@ export const dataStore = {
     const studentName = student ? `${student.firstName} ${student.lastName}` : "Candidate";
 
     // Notify assigned counselor
+    const assignedCounselorId = this.getAssignedCounselor(studentId)?.id || "usr-counselor-01";
     store.notifications.unshift({
       id: `notif-${Date.now()}-counselor`,
-      userId: "usr-counselor-01",
+      userId: assignedCounselorId,
       title: "University Shortlist Confirmed by Student",
       message: `${studentName} confirmed their target universities (${shortlistedUniNames || "Selected institutions"}) and requested official application submission to begin.`,
       category: "application",
