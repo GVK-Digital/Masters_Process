@@ -446,7 +446,7 @@ export default function StudentUniversitiesPage() {
                 return (
                   <div
                     key={app.id}
-                    className={`rounded-2xl border border-l-4 ${getUniversityBorderLeftClass(app.universityName)} bg-white p-4 sm:p-5 shadow-card transition-all ${
+                    className={`rounded-2xl border border-l-2 ${getUniversityBorderLeftClass(app.universityName)} bg-white p-4 sm:p-5 shadow-card transition-all ${
                       isAcceptedFinal
                         ? "border-emerald-500 ring-2 ring-emerald-500/20 bg-emerald-50/10"
                         : hasOffer
@@ -612,7 +612,7 @@ export default function StudentUniversitiesPage() {
           <div className="space-y-6 animate-fade-in">
 
           {/* DESTINATION COUNTRY SELECTOR PILLS */}
-          <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] p-4 shadow-card space-y-3">
+          <div className="bg-white rounded-2xl border border-gvk-border p-4 shadow-card space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Globe2 className="w-4 h-4 text-gvk-navy" />
@@ -714,7 +714,7 @@ export default function StudentUniversitiesPage() {
           ) : null}
 
           {/* Controls: Search, Tier Filter, Prestige Toggle */}
-          <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] p-4 sm:p-5 shadow-card space-y-4">
+          <div className="bg-white rounded-2xl border border-gvk-border p-4 sm:p-5 shadow-card space-y-4">
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
               {/* Search Bar */}
               <div className="relative flex-1">
@@ -817,7 +817,7 @@ export default function StudentUniversitiesPage() {
               return (
                 <div
                   key={uni.id}
-                  className={`rounded-2xl border border-l-4 ${getUniversityBorderLeftClass(uni.name)} bg-white p-5 flex flex-col justify-between transition-all ${
+                  className={`rounded-2xl border border-l-2 ${getUniversityBorderLeftClass(uni.name)} bg-white p-5 flex flex-col justify-between transition-all ${
                     isFinal
                       ? "border-emerald-500 shadow-md ring-2 ring-emerald-500/20 bg-emerald-50/15"
                       : isShortlisted

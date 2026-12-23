@@ -121,7 +121,7 @@ export default function StudentDashboardPage() {
   return (
     <div className="space-y-6 sm:space-y-8 animate-fade-in">
       {/* 1. Welcome & Student Profile Header Ribbon (Refined & Compact for Hierarchy) */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 border-l-4 border-l-[#253775] p-4 sm:p-5 shadow-card">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-card">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           {/* Identity info */}
           <div className="flex items-center gap-3.5">
@@ -367,7 +367,7 @@ export default function StudentDashboardPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
         <Link
           href="/student/universities"
-          className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 border-l-4 border-l-[#253775] shadow-card hover:shadow-md hover:border-gvk-navy/40 transition-all group"
+          className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-card hover:shadow-md hover:border-gvk-navy/40 transition-all group"
         >
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold text-slate-500 group-hover:text-gvk-navy transition-colors">
@@ -387,7 +387,7 @@ export default function StudentDashboardPage() {
 
         <Link
           href="/student/universities"
-          className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 border-l-4 border-l-emerald-600 shadow-card hover:shadow-md hover:border-gvk-navy/40 transition-all group"
+          className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-card hover:shadow-md hover:border-gvk-navy/40 transition-all group"
         >
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold text-slate-500 group-hover:text-gvk-navy transition-colors">
@@ -407,7 +407,7 @@ export default function StudentDashboardPage() {
 
         <Link
           href="/student/documents"
-          className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 border-l-4 border-l-amber-500 shadow-card hover:shadow-md hover:border-gvk-navy/40 transition-all group"
+          className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-card hover:shadow-md hover:border-gvk-navy/40 transition-all group"
         >
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold text-slate-500 group-hover:text-gvk-navy transition-colors">
@@ -427,7 +427,7 @@ export default function StudentDashboardPage() {
 
         <Link
           href="/student/tasks"
-          className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 border-l-4 border-l-indigo-600 shadow-card hover:shadow-md hover:border-gvk-navy/40 transition-all group"
+          className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-card hover:shadow-md hover:border-gvk-navy/40 transition-all group"
         >
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold text-slate-500 group-hover:text-gvk-navy transition-colors">
@@ -485,7 +485,7 @@ export default function StudentDashboardPage() {
 
           {/* Single Destination Convergence Callout */}
           {finalDestination ? (
-            <div className="p-4 rounded-xl border border-slate-200 border-l-4 border-l-emerald-600 bg-white text-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-card">
+            <div className="p-4 rounded-xl border border-slate-200 border-l-2 border-l-emerald-600 bg-white text-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-card">
               <div className="flex items-start sm:items-center gap-2.5">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5 sm:mt-0" />
                 <div>
@@ -509,7 +509,7 @@ export default function StudentDashboardPage() {
               </Link>
             </div>
           ) : offersReceivedList.length > 0 ? (
-            <div className="p-4 rounded-xl border border-slate-200 border-l-4 border-l-amber-500 bg-white text-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-card">
+            <div className="p-4 rounded-xl border border-slate-200 border-l-2 border-l-amber-500 bg-white text-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-card">
               <div className="flex items-start sm:items-center gap-2.5">
                 <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5 sm:mt-0" />
                 <div>
@@ -573,7 +573,7 @@ export default function StudentDashboardPage() {
               return (
                 <div
                   key={app.id}
-                  className={`p-4 sm:p-5 rounded-2xl bg-white border border-l-4 ${getUniversityBorderLeftClass(app.universityName)} transition-all flex flex-col gap-3.5 shadow-card hover:shadow-md ${
+                  className={`p-4 sm:p-5 rounded-2xl bg-white border border-l-2 ${getUniversityBorderLeftClass(app.universityName)} transition-all flex flex-col gap-3.5 shadow-card hover:shadow-md ${
                     isAcceptedFinal
                       ? "border-emerald-500/70 ring-1 ring-emerald-500/20"
                       : isRejected
@@ -684,7 +684,7 @@ export default function StudentDashboardPage() {
         {/* Right 1 Col: Upcoming Mock Interview & Notifications */}
         <div className="space-y-6">
           {/* Upcoming Mock Interview Spotlight */}
-          <div className="bg-white rounded-xl border border-gvk-border border-l-4 border-l-amber-500 p-5 shadow-card">
+          <div className="bg-white rounded-xl border border-gvk-border p-5 shadow-card">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-gvk-text-secondary flex items-center gap-1.5">
                 <Video className="w-4 h-4 text-gvk-navy" />
@@ -752,7 +752,7 @@ export default function StudentDashboardPage() {
           </div>
 
           {/* Recent Counselor Messages / Updates */}
-          <div className="bg-white rounded-xl border border-gvk-border border-l-4 border-l-[#253775] p-5 shadow-card">
+          <div className="bg-white rounded-xl border border-gvk-border p-5 shadow-card">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-gvk-text-secondary flex items-center gap-1.5">
                 <Bell className="w-4 h-4 text-gvk-navy" />

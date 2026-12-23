@@ -76,7 +76,7 @@ export default function CounselorTasksPage() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] p-5 sm:p-6 shadow-card">
+      <div className="bg-white rounded-2xl border border-gvk-border p-5 sm:p-6 shadow-card">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">

@@ -765,7 +765,7 @@ export default function CounselorStudentWorkspacePage() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Top Banner Ribbon: Student Vitals & Quick Return */}
-      <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] p-4 sm:p-6 shadow-card">
+      <div className="bg-white rounded-2xl border border-gvk-border p-4 sm:p-6 shadow-card">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-gvk-navy text-white flex items-center justify-center font-black text-xl shrink-0 shadow-md">

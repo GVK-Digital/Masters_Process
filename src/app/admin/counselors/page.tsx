@@ -225,7 +225,7 @@ export default function AdminCounselorsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-emerald-600 p-3.5 sm:p-4 shadow-card flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
+      <div className="bg-white rounded-2xl border border-gvk-border p-3.5 sm:p-4 shadow-card flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
         <div className="w-full sm:w-72 md:w-80 relative">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -292,7 +292,7 @@ export default function AdminCounselorsPage() {
             const isDeskActive = c.isActive;
 
             return (
-              <div key={c.id} className={`bg-white rounded-2xl border border-gvk-border border-l-4 ${isDeskActive ? "border-l-emerald-600" : "border-l-rose-600"} p-4 shadow-sm space-y-3 text-xs`}>
+              <div key={c.id} className="bg-white rounded-2xl border border-gvk-border p-4 shadow-sm space-y-3 text-xs">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-9 h-9 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold text-xs shrink-0">

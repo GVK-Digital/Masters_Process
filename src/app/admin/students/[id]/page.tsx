@@ -516,7 +516,7 @@ export default function AdminStudentWorkspacePage() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Candidate Top Profile Header Banner */}
-      <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] p-4 sm:p-6 shadow-card">
+      <div className="bg-white rounded-2xl border border-gvk-border p-4 sm:p-6 shadow-card">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
           <div className="flex items-start gap-3 sm:gap-4 min-w-0">
             <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[#253775] text-white flex items-center justify-center font-black text-lg sm:text-xl shadow-md shrink-0">

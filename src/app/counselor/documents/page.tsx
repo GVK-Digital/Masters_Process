@@ -72,13 +72,13 @@ export default function CounselorDocumentsPage() {
       </div>
 
       {/* Review Queue: Mobile Cards + Desktop Table */}
-      <div className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-amber-500 shadow-card overflow-hidden">
+      <div className="bg-white rounded-2xl border border-gvk-border shadow-card overflow-hidden">
         {pendingDocs.length > 0 ? (
           <>
             {/* Mobile Card View */}
             <div className="md:hidden space-y-3 p-3.5 bg-slate-50/70">
               {pendingDocs.map((doc) => (
-                <div key={doc.id} className="p-4 rounded-xl border border-slate-200 border-l-4 border-l-amber-500 bg-white shadow-sm space-y-2.5 text-xs">
+                <div key={doc.id} className="p-4 rounded-xl border border-slate-200 bg-white shadow-sm space-y-2.5 text-xs">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <strong className="text-sm font-bold text-gvk-navy block">{doc.title}</strong>

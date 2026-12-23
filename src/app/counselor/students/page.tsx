@@ -123,7 +123,7 @@ export default function CounselorStudentsPage() {
             const studentEmail = dataStore.getUserEmail(stu.id) || `${stu.firstName.toLowerCase()}@example.com`;
 
             return (
-              <div key={stu.id} className="bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] p-4 shadow-sm space-y-3 text-xs">
+              <div key={stu.id} className="bg-white rounded-2xl border border-gvk-border p-4 shadow-sm space-y-3 text-xs">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-9 h-9 rounded-full bg-gvk-navy text-white flex items-center justify-center font-bold text-xs shrink-0">

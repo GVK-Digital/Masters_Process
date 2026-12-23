@@ -43,8 +43,8 @@ export function NextActionCard({ action }: NextActionCardProps) {
     <div
       className={`rounded-2xl border p-5 sm:p-7 shadow-card bg-white transition-all relative overflow-hidden ${
         isUrgent
-          ? "border-slate-200 border-l-4 border-l-gvk-red"
-          : "border-slate-200 border-l-4 border-l-gvk-navy"
+          ? "border-slate-200 border-l-2 border-l-gvk-red"
+          : "border-slate-200 border-l-2 border-l-gvk-navy"
       }`}
     >
       {/* Top Banner Ribbon */}

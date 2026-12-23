@@ -398,7 +398,7 @@ export default function CounselorApplicationsPage() {
           </div>
         ) : (
           filteredApps.map((app) => (
-            <div key={app.id} className={`bg-white rounded-2xl border border-gvk-border border-l-4 ${getUniversityBorderLeftClass(app.universityName)} p-4 shadow-sm space-y-3 text-xs`}>
+            <div key={app.id} className={`bg-white rounded-2xl border border-gvk-border border-l-2 ${getUniversityBorderLeftClass(app.universityName)} p-4 shadow-sm space-y-3 text-xs`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-start gap-2.5 min-w-0">
                   <UniversityBadge name={app.universityName} country={app.country} size="sm" showCountryFlag />
@@ -446,7 +446,7 @@ export default function CounselorApplicationsPage() {
       </div>
 
       {/* Applications Table (Desktop >= 768px) */}
-      <div className="hidden md:block bg-white rounded-2xl border border-gvk-border border-l-4 border-l-[#253775] shadow-card overflow-hidden">
+      <div className="hidden md:block bg-white rounded-2xl border border-gvk-border shadow-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[880px] text-left border-collapse text-xs">
             <thead>

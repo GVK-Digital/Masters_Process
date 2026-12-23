@@ -214,7 +214,7 @@ export default function CourseManagementPage() {
 
       {/* KPI Ribbon */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 border-l-4 border-l-[#253775] shadow-sm">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
           <div className="flex items-start justify-between gap-2">
             <span className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider leading-tight">
               Total Courses
@@ -225,7 +225,7 @@ export default function CourseManagementPage() {
           <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1">Active Master's programs</p>
         </div>
 
-        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 border-l-4 border-l-blue-600 shadow-sm">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
           <div className="flex items-start justify-between gap-2">
             <span className="text-[10px] sm:text-xs font-semibold text-blue-700 uppercase tracking-wider leading-tight">
               Industry Placement
@@ -238,7 +238,7 @@ export default function CourseManagementPage() {
           <p className="text-[10px] sm:text-[11px] text-blue-600 mt-1">Programs with 1-yr work placement</p>
         </div>
 
-        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 border-l-4 border-l-amber-500 shadow-sm">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
           <div className="flex items-start justify-between gap-2">
             <span className="text-[10px] sm:text-xs font-semibold text-amber-700 uppercase tracking-wider leading-tight">
               Scholarships
@@ -251,7 +251,7 @@ export default function CourseManagementPage() {
           <p className="text-[10px] sm:text-[11px] text-amber-600 mt-1">Eligible for GVK / university grants</p>
         </div>
 
-        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 border-l-4 border-l-indigo-600 shadow-sm">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
           <div className="flex items-start justify-between gap-2">
             <span className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider leading-tight">
               Avg Tuition Fee
@@ -266,7 +266,7 @@ export default function CourseManagementPage() {
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 sm:gap-3 bg-white p-3 rounded-xl border border-slate-200 border-l-4 border-l-indigo-600 shadow-sm">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 sm:gap-3 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
         <div className="relative flex-1">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -330,7 +330,7 @@ export default function CourseManagementPage() {
             </div>
           ) : (
             filteredCourses.map((c) => (
-              <div key={c.id} className={`p-3.5 rounded-xl border border-slate-200 border-l-4 ${getUniversityBorderLeftClass(c.universityName)} bg-white shadow-sm space-y-2.5`}>
+              <div key={c.id} className={`p-3.5 rounded-xl border border-slate-200 border-l-2 ${getUniversityBorderLeftClass(c.universityName)} bg-white shadow-sm space-y-2.5`}>
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <div className="font-bold text-slate-900 text-xs leading-snug">{c.courseName}</div>
