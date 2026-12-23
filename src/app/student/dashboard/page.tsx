@@ -6,7 +6,7 @@ import { dataStore } from "@/lib/data/store";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { NextActionCard } from "@/components/student/NextActionCard";
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { UniversityBadge } from "@/components/shared/UniversityLogo";
+import { UniversityBadge, getUniversityBorderLeftClass } from "@/components/shared/UniversityLogo";
 import { Button } from "@/components/ui/button";
 import { UniversityApplicationCardData } from "@/types/domain";
 import {
@@ -573,14 +573,12 @@ export default function StudentDashboardPage() {
               return (
                 <div
                   key={app.id}
-                  className={`p-4 sm:p-5 rounded-2xl bg-white border border-l-4 transition-all flex flex-col gap-3.5 shadow-card hover:shadow-md ${
+                  className={`p-4 sm:p-5 rounded-2xl bg-white border border-l-4 ${getUniversityBorderLeftClass(app.universityName)} transition-all flex flex-col gap-3.5 shadow-card hover:shadow-md ${
                     isAcceptedFinal
-                      ? "border-emerald-500/70 border-l-emerald-600 ring-1 ring-emerald-500/20"
+                      ? "border-emerald-500/70 ring-1 ring-emerald-500/20"
                       : isRejected
-                      ? "border-slate-200 border-l-rose-400 opacity-80"
-                      : hasOffer
-                      ? "border-slate-200 border-l-amber-500 hover:border-gvk-navy/40"
-                      : "border-slate-200 border-l-[#253775] hover:border-gvk-navy/40"
+                      ? "border-slate-200 opacity-80"
+                      : "border-slate-200 hover:border-gvk-navy/40"
                   }`}
                 >
                   {/* ROW 1: HEADER (University Titles on Left, Brand Navy View Details on Right) */}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { dataStore } from "@/lib/data/store";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { StatusBadge } from "@/components/shared/StatusBadge";
+import { getUniversityBorderLeftClass } from "@/components/shared/UniversityLogo";
 import { Button } from "@/components/ui/button";
 import {
   Users,
@@ -392,7 +393,7 @@ export default function CounselorDashboardPage() {
               allApps.slice(0, 4).map((app) => (
                 <div
                   key={app.id}
-                  className="p-3.5 rounded-xl border border-gvk-border border-l-4 border-l-indigo-500 bg-white flex items-center justify-between gap-3 text-xs shadow-2xs"
+                  className={`p-3.5 rounded-xl border border-gvk-border border-l-4 ${getUniversityBorderLeftClass(app.universityName)} bg-white flex items-center justify-between gap-3 text-xs shadow-2xs`}
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">

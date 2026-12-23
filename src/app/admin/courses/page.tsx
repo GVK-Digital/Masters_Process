@@ -5,7 +5,7 @@ import Link from "next/link";
 import { dataStore } from "@/lib/data/store";
 import { AdminCard } from "@/components/admin/AdminCard";
 import { AdminModal } from "@/components/admin/AdminModal";
-import { UniversityBadge } from "@/components/shared/UniversityLogo";
+import { UniversityBadge, getUniversityBorderLeftClass } from "@/components/shared/UniversityLogo";
 import { UniversityCombobox } from "@/components/shared/UniversityCombobox";
 import {
   BookOpen,
@@ -330,7 +330,7 @@ export default function CourseManagementPage() {
             </div>
           ) : (
             filteredCourses.map((c) => (
-              <div key={c.id} className="p-3.5 rounded-xl border border-slate-200 border-l-4 border-l-indigo-600 bg-white shadow-sm space-y-2.5">
+              <div key={c.id} className={`p-3.5 rounded-xl border border-slate-200 border-l-4 ${getUniversityBorderLeftClass(c.universityName)} bg-white shadow-sm space-y-2.5`}>
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <div className="font-bold text-slate-900 text-xs leading-snug">{c.courseName}</div>

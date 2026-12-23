@@ -5,7 +5,7 @@ import Link from "next/link";
 import { dataStore } from "@/lib/data/store";
 import { AdminCard } from "@/components/admin/AdminCard";
 import { AdminModal } from "@/components/admin/AdminModal";
-import { UniversityBadge } from "@/components/shared/UniversityLogo";
+import { UniversityBadge, getUniversityBorderLeftClass } from "@/components/shared/UniversityLogo";
 import {
   Building2,
   Plus,
@@ -598,7 +598,7 @@ export default function UniversityManagementPage() {
             </div>
           ) : (
             filteredUniversities.map((uni: any) => (
-              <div key={uni.id} className={`p-3.5 rounded-xl border border-slate-200 border-l-4 ${uni.russellGroup ? "border-l-amber-500" : "border-l-[#253775]"} bg-white shadow-sm space-y-3`}>
+              <div key={uni.id} className={`p-3.5 rounded-xl border border-slate-200 border-l-4 ${getUniversityBorderLeftClass(uni.name)} bg-white shadow-sm space-y-3`}>
                 <div className="flex items-start justify-between gap-2.5">
                   <div className="flex items-start gap-2.5 min-w-0 flex-1">
                     <UniversityBadge name={uni.name} country={uni.country} size="sm" showCountryFlag />

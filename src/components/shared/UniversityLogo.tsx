@@ -156,6 +156,7 @@ const COLOR_PALETTES = [
   {
     bg: "from-[#0c2340] to-[#1e3a8a]",
     border: "border-blue-400/40",
+    borderLeft: "border-l-[#1e3a8a]",
     text: "text-white",
     accent: "text-blue-300",
     tag: "Navy",
@@ -163,6 +164,7 @@ const COLOR_PALETTES = [
   {
     bg: "from-[#4a0404] to-[#991b1b]",
     border: "border-red-400/40",
+    borderLeft: "border-l-[#991b1b]",
     text: "text-white",
     accent: "text-red-200",
     tag: "Crimson",
@@ -170,6 +172,7 @@ const COLOR_PALETTES = [
   {
     bg: "from-[#064e3b] to-[#047857]",
     border: "border-emerald-400/40",
+    borderLeft: "border-l-[#047857]",
     text: "text-white",
     accent: "text-emerald-200",
     tag: "Emerald",
@@ -177,6 +180,7 @@ const COLOR_PALETTES = [
   {
     bg: "from-[#3b0764] to-[#6b21a8]",
     border: "border-purple-400/40",
+    borderLeft: "border-l-[#6b21a8]",
     text: "text-white",
     accent: "text-purple-200",
     tag: "Royal Purple",
@@ -184,6 +188,7 @@ const COLOR_PALETTES = [
   {
     bg: "from-[#1e1b4b] to-[#3730a3]",
     border: "border-indigo-400/40",
+    borderLeft: "border-l-[#3730a3]",
     text: "text-white",
     accent: "text-indigo-200",
     tag: "Imperial Indigo",
@@ -191,6 +196,7 @@ const COLOR_PALETTES = [
   {
     bg: "from-[#0f172a] to-[#334155]",
     border: "border-slate-400/40",
+    borderLeft: "border-l-[#334155]",
     text: "text-white",
     accent: "text-slate-300",
     tag: "Slate Tech",
@@ -198,6 +204,7 @@ const COLOR_PALETTES = [
   {
     bg: "from-[#134e4a] to-[#0f766e]",
     border: "border-teal-400/40",
+    borderLeft: "border-l-[#0f766e]",
     text: "text-white",
     accent: "text-teal-200",
     tag: "Deep Teal",
@@ -205,6 +212,7 @@ const COLOR_PALETTES = [
   {
     bg: "from-[#78350f] to-[#b45309]",
     border: "border-amber-400/40",
+    borderLeft: "border-l-[#b45309]",
     text: "text-white",
     accent: "text-amber-200",
     tag: "Amber Gold",
@@ -212,6 +220,7 @@ const COLOR_PALETTES = [
   {
     bg: "from-[#701a75] to-[#a21caf]",
     border: "border-fuchsia-400/40",
+    borderLeft: "border-l-[#a21caf]",
     text: "text-white",
     accent: "text-fuchsia-200",
     tag: "Plum Berry",
@@ -219,6 +228,7 @@ const COLOR_PALETTES = [
   {
     bg: "from-[#164e63] to-[#0e7490]",
     border: "border-cyan-400/40",
+    borderLeft: "border-l-[#0e7490]",
     text: "text-white",
     accent: "text-cyan-200",
     tag: "Dark Cyan",
@@ -234,6 +244,13 @@ function getPaletteForName(name: string) {
   }
   const index = Math.abs(hash) % COLOR_PALETTES.length;
   return COLOR_PALETTES[index];
+}
+
+/**
+ * Returns a Tailwind `border-l-*` class matching the deterministic logo color for a university.
+ */
+export function getUniversityBorderLeftClass(name?: string): string {
+  return getPaletteForName(name || "University").borderLeft;
 }
 
 // Helper to get initials/monogram

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { dataStore } from "@/lib/data/store";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { UniversityBadge } from "@/components/shared/UniversityLogo";
+import { UniversityBadge, getUniversityBorderLeftClass } from "@/components/shared/UniversityLogo";
 import { Button } from "@/components/ui/button";
 import { UniversityApplicationCardData } from "@/types/domain";
 import {
@@ -446,12 +446,12 @@ export default function StudentUniversitiesPage() {
                 return (
                   <div
                     key={app.id}
-                    className={`rounded-2xl border border-l-4 bg-white p-4 sm:p-5 shadow-card transition-all ${
+                    className={`rounded-2xl border border-l-4 ${getUniversityBorderLeftClass(app.universityName)} bg-white p-4 sm:p-5 shadow-card transition-all ${
                       isAcceptedFinal
-                        ? "border-emerald-500 border-l-emerald-600 ring-2 ring-emerald-500/20 bg-emerald-50/10"
+                        ? "border-emerald-500 ring-2 ring-emerald-500/20 bg-emerald-50/10"
                         : hasOffer
-                        ? "border-amber-300 border-l-amber-500 ring-1 ring-amber-300/30"
-                        : "border-gvk-border border-l-[#253775] hover:shadow-elevated"
+                        ? "border-amber-300 ring-1 ring-amber-300/30"
+                        : "border-gvk-border hover:shadow-elevated"
                     }`}
                   >
                     <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
@@ -817,12 +817,12 @@ export default function StudentUniversitiesPage() {
               return (
                 <div
                   key={uni.id}
-                  className={`rounded-2xl border border-l-4 bg-white p-5 flex flex-col justify-between transition-all ${
+                  className={`rounded-2xl border border-l-4 ${getUniversityBorderLeftClass(uni.name)} bg-white p-5 flex flex-col justify-between transition-all ${
                     isFinal
-                      ? "border-emerald-500 border-l-emerald-600 shadow-md ring-2 ring-emerald-500/20 bg-emerald-50/15"
+                      ? "border-emerald-500 shadow-md ring-2 ring-emerald-500/20 bg-emerald-50/15"
                       : isShortlisted
-                      ? "border-indigo-300 border-l-indigo-600 bg-indigo-50/15 shadow-card"
-                      : "border-gvk-border border-l-[#253775] shadow-card hover:shadow-elevated"
+                      ? "border-indigo-300 bg-indigo-50/15 shadow-card"
+                      : "border-gvk-border shadow-card hover:shadow-elevated"
                   }`}
                 >
                   <div className="space-y-3.5">

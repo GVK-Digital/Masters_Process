@@ -5,7 +5,7 @@ import Link from "next/link";
 import { dataStore } from "@/lib/data/store";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { UniversityBadge } from "@/components/shared/UniversityLogo";
+import { UniversityBadge, getUniversityBorderLeftClass } from "@/components/shared/UniversityLogo";
 import { UniversityCombobox } from "@/components/shared/UniversityCombobox";
 import { ALL_GLOBAL_UNIVERSITIES } from "@/lib/data/universities";
 import { Button } from "@/components/ui/button";
@@ -398,7 +398,7 @@ export default function CounselorApplicationsPage() {
           </div>
         ) : (
           filteredApps.map((app) => (
-            <div key={app.id} className={`bg-white rounded-2xl border border-gvk-border border-l-4 ${app.currentStatus.includes("offer") ? "border-l-emerald-600" : app.currentStatus === "rejected" ? "border-l-rose-600" : "border-l-[#253775]"} p-4 shadow-sm space-y-3 text-xs`}>
+            <div key={app.id} className={`bg-white rounded-2xl border border-gvk-border border-l-4 ${getUniversityBorderLeftClass(app.universityName)} p-4 shadow-sm space-y-3 text-xs`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-start gap-2.5 min-w-0">
                   <UniversityBadge name={app.universityName} country={app.country} size="sm" showCountryFlag />
